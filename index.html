@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>TheMark — веб-приложение для отметок (beta)</title>
+<meta name="claude:search" content="TheMark beta — веб-приложение для школьных отметок. Лобби, регистрация и вход, предметы, калькулятор отметок, прогноз среднего балла, аналитика и сравнение с «Хочу отметку» и электронным дневником. Современный дизайн в стиле мобильного приложения."/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--card2:#f2f2f7;--line:#e4e4ee;--tx:#111118;--mut:#8a8a9e;--ac:#12a58a;--ac2:#6c5ce7;--sh:0 8px 30px rgba(20,20,60,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0b12;--card:#16161f;--card2:#1e1e2b;--line:#2a2a3b;--tx:#f3f3fa;--mut:#8d8da6;--sh:0 8px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0b0b12;--card:#16161f;--card2:#1e1e2b;--line:#2a2a3b;--tx:#f3f3fa;--mut:#8d8da6;--sh:0 8px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+.scr{display:none;min-height:100vh}.scr.on{display:block}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;padding:14px 22px;border-radius:16px;transition:.2s}
+.btn:active{transform:scale(.97)}.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+/* lobby */
+.lob{background:radial-gradient(50% 40% at 25% 0%,rgba(18,165,138,.25),transparent 70%),radial-gradient(40% 40% at 85% 10%,rgba(108,92,231,.25),transparent 70%)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em}.logo b{color:var(--ac)}
+.beta{font-size:11px;background:var(--ac2);color:#fff;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle}
+.hero{text-align:center;padding:50px 0 30px}
+h1{font-size:clamp(38px,7vw,72px);line-height:1.03;letter-spacing:-.045em;margin:0 0 16px;font-weight:800}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:18px;max-width:560px;margin:0 auto 26px}
+.ring{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;color:#fff;font-weight:800;font-size:22px;box-shadow:0 6px 18px var(--g,rgba(0,0,0,.2))}
+.mini{display:flex;gap:14px;justify-content:center;margin:34px 0;flex-wrap:wrap}
+.mc{background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:var(--sh);display:flex;gap:14px;align-items:center;min-width:210px;text-align:left}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:30px 0}
+.f{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh)}.f i{font-style:normal;font-size:26px}.f h3{margin:8px 0 4px}.f p{margin:0;color:var(--mut);font-size:14px}
+h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.03em;margin:40px 0 14px}
+.sc{overflow-x:auto;background:var(--card);border-radius:22px;box-shadow:var(--sh)}
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}.cmp td,.cmp th{padding:12px 14px;border-bottom:1px solid var(--line);text-align:center}.cmp td:first-child,.cmp th:first-child{text-align:left}.cmp th:last-child,.cmp td:last-child{color:var(--ac);font-weight:700}
+footer{color:var(--mut);text-align:center;padding:36px 0 50px;font-size:13px}
+/* auth */
+.au{display:grid;place-items:center;padding:30px 16px}
+.box{background:var(--card);border-radius:28px;box-shadow:var(--sh);padding:26px;width:100%;max-width:400px}
+.tabs{display:flex;background:var(--card2);border-radius:14px;padding:4px;margin:16px 0}.tabs button{flex:1;padding:10px;border-radius:11px;background:none;font-weight:600;color:var(--mut)}.tabs button.on{background:var(--card);color:var(--tx);box-shadow:var(--sh)}
+input,select{width:100%;background:var(--card2);border:1px solid transparent;border-radius:14px;padding:14px;margin:5px 0;outline:0}input:focus{border-color:var(--ac)}
+.err{color:#e5484d;font-size:13px;min-height:18px}.mut{color:var(--mut);font-size:13px}
+/* app */
+#app{max-width:480px;margin:0 auto;padding-bottom:90px;position:relative}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 4px}
+.hd h2{margin:0;font-size:34px}
+.ib{width:40px;height:40px;border-radius:50%;background:var(--card);box-shadow:var(--sh);font-size:18px}
+.pad{padding:0 16px}
+.sum{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px;display:flex;align-items:center;justify-content:space-between;margin:10px 0 16px}
+.nums{display:flex;gap:16px}.nums div{text-align:center}.nums b{font-size:26px;display:block}.nums small{font-size:10px;color:var(--mut);letter-spacing:.05em}
+.sj{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.sj h3{margin:0 0 10px;font-size:19px}.cnt{display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid var(--mut);color:var(--mut);border-radius:50%;font-size:11px;margin-left:6px;vertical-align:middle}
+.seg{display:flex;gap:5px;flex-wrap:wrap}.seg i{width:28px;height:12px;border-radius:2px}
+.pg{text-align:center}.pg .ring{width:62px;height:62px;font-size:26px}.pg small{display:block;font-size:10px;color:var(--mut);letter-spacing:.06em;margin-top:6px}
+.tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 24px));background:var(--card);box-shadow:0 10px 40px rgba(0,0,0,.18);border-radius:26px;display:flex;padding:6px;z-index:5}
+.tb button{flex:1;background:none;padding:8px 0;border-radius:20px;font-size:11px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px}.tb button span{font-size:20px}.tb button.on{background:var(--card2);color:var(--ac);font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.calc{display:flex;align-items:center;justify-content:center;gap:18px;margin:20px 0}
+.sq{width:90px;height:90px;border:2px solid var(--line);border-radius:22px;display:grid;place-items:center;font-size:34px;font-weight:700;background:var(--card)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.keys button{background:var(--card);box-shadow:var(--sh);padding:18px 0;border-radius:40px;font-size:26px;font-weight:500}.keys button:active{background:var(--ac);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{min-width:36px;height:36px;padding:0 8px;border-radius:11px;color:#fff;font-weight:700;display:grid;place-items:center}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px;margin-bottom:12px}
+.card h3{margin:0 0 8px}
+.set{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}.set:last-child{border:0}.set select{width:auto}
+.bars{display:flex;align-items:flex-end;gap:6px;height:110px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.bars i{display:block;border-radius:6px 6px 2px 2px;min-height:3px;margin-bottom:4px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}.sheet.on{display:flex}
+.sp{background:var(--bg);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.hint{background:var(--card2);border-radius:14px;padding:12px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div class="scr on lob" id="lobby"><div class="w">
+<nav><div class="logo">The<b>Mark</b><span class="beta">beta</span></div><button class="btn g" onclick="go('auth')">Войти</button></nav>
+<div class="hero">
+<h1>Отметки.<br><span>Под контролем.</span></h1>
+<p class="sub">Прогноз итоговой отметки, средний балл по каждому предмету и расчёт «что нужно получить». Электронный дневник подключается в один клик.</p>
+<button class="btn" style="font-size:18px;padding:16px 30px" onclick="go('auth')">Начать бесплатно</button>
+<div class="mini">
+<div class="mc"><span class="ring" style="background:hsl(120,75%,38%);--g:hsl(120,75%,38%)">10</span><div><b>Биология</b><div class="mut">прогноз</div></div></div>
+<div class="mc"><span class="ring" style="background:hsl(93,75%,38%)">8</span><div><b>Английский</b><div class="mut">прогноз</div></div></div>
+<div class="mc"><span class="ring" style="background:hsl(53,80%,42%)">5</span><div><b>Нужно подтянуть</b><div class="mut">+2 десятки до 6</div></div></div>
+</div></div>
+<div class="feat">
+<div class="f"><i>🔌</i><h3>Коннектор дневника</h3><p>Отметки подтягиваются из электронного дневника, без ручного ввода.</p></div>
+<div class="f"><i>🔮</i><h3>Прогноз отметки</h3><p>Умное округление с настраиваемым порогом.</p></div>
+<div class="f"><i>🎯</i><h3>Цель по предмету</h3><p>Сколько и каких отметок нужно, чтобы выйти на желаемую.</p></div>
+<div class="f"><i>📈</i><h3>Аналитика</h3><p>Динамика среднего балла и распределение отметок.</p></div>
+</div>
+<h2>Чем мы лучше</h2>
+<div class="sc"><table class="cmp">
+<tr><th></th><th>Эл. дневник</th><th>«Хочу отметку»</th><th>TheMark</th></tr>
+<tr><td>Автоимпорт из дневника</td><td>✓</td><td>–</td><td>✓</td></tr>
+<tr><td>Средний балл по предметам</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><td>Прогноз итоговой отметки</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><td>Цель и «сколько нужно получить»</td><td>–</td><td>✓</td><td>✓</td></tr>
+<tr><td>Аналитика и динамика</td><td>–</td><td>–</td><td>✓</td></tr>
+<tr><td>Аккаунт и веб-доступ с любого устройства</td><td>✓</td><td>–</td><td>✓</td></tr>
+</table></div>
+<footer>TheMark · beta для демонстрации · название рабочее</footer>
+</div></div>
+
+<div class="scr au" id="auth"><div class="box">
+<div class="logo">The<b>Mark</b><span class="beta">beta</span></div>
+<div class="tabs"><button id="tReg" class="on" onclick="tab('reg')">Регистрация</button><button id="tIn" onclick="tab('in')">Вход</button></div>
+<input id="aName" placeholder="Имя"><input id="aMail" type="email" placeholder="E-mail"><input id="aPass" type="password" placeholder="Пароль (от 6 символов)">
+<div class="err" id="aErr"></div>
+<button class="btn" style="width:100%" id="aGo" onclick="submitAuth()">Создать профиль</button>
+<button class="btn g" style="width:100%;margin-bottom:8px" onclick="testIn()">Тестовый вход</button><p class="mut" style="text-align:center">Beta: данные хранятся только в этом браузере.<br>Тест: 1234@gmail.com / 123456</p>
+<button class="btn g" style="width:100%" onclick="go('lobby')">← Назад</button>
+</div></div>
+
+<div class="scr" id="app">
+<div id="view"></div>
+<div class="tb" id="tb">
+<button data-t="subj" class="on"><span>📚</span>Предметы</button>
+<button data-t="calc"><span>🔢</span>Калькулятор</button>
+<button data-t="stat"><span>📈</span>Аналитика</button>
+<button data-t="diary"><span>🔌</span>Дневник</button>
+<button data-t="me"><span>⚙️</span>Профиль</button>
+</div></div>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeS()"><div class="sp" id="sp"></div></div>
+
+<script>
+var KEY="themark_beta2",DB={users:[],cur:null},U=null,T="subj",CS=0,mode="reg";
+function ld(){try{var r=localStorage.getItem(KEY);if(r)DB=JSON.parse(r)}catch(e){}}
+function sv(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function go(id){["lobby","auth","app"].forEach(function(x){$(x).classList.toggle("on",x===id)});window.scrollTo(0,0)}
+function tab(m){mode=m;$("tReg").classList.toggle("on",m==="reg");$("tIn").classList.toggle("on",m==="in");$("aName").style.display=m==="reg"?"block":"none";$("aGo").textContent=m==="reg"?"Создать профиль":"Войти";$("aErr").textContent=""}
+function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(btoa(unescape(encodeURIComponent(s))))}}
+function submitAuth(){
+ var n=$("aName").value.trim(),m=$("aMail").value.trim().toLowerCase(),p=$("aPass").value,e=$("aErr");
+ if(!/^\S+@\S+\.\S+$/.test(m)){e.textContent="Введите корректный e-mail";return}
+ if(p.length<6){e.textContent="Пароль минимум 6 символов";return}
+ if(mode==="reg"&&!n){e.textContent="Введите имя";return}
+ if(m==="1234@gmail.com"&&p==="123456"){var tu=DB.users.filter(function(x){return x.mail===m})[0];if(!tu){tu={name:"Тест",mail:m,h:"test",subjects:[],thr:.5};DB.users.push(tu)}DB.cur=m;sv();enter();return}
+ sha(p).then(function(h){
+  var u=DB.users.filter(function(x){return x.mail===m})[0];
+  if(mode==="reg"){if(u){e.textContent="Такой e-mail уже зарегистрирован";return}
+   u={name:n,mail:m,h:h,subjects:[],thr:.5};DB.users.push(u)}
+  else if(!u||u.h!==h){e.textContent="Неверный e-mail или пароль";return}
+  DB.cur=m;sv();enter()})}
+function enter(){U=DB.users.filter(function(x){return x.mail===DB.cur})[0];if(!U){go("lobby");return}T="subj";go("app");draw()}
+function out(){DB.cur=null;sv();U=null;go("lobby")}
+/* math */
+function avg(a){if(!a.length)return null;return a.reduce(function(x,y){return x+y.v},0)/a.length}
+function pr(a){if(a===null)return null;var f=Math.floor(a);return Math.min(10,a-f>=U.thr?f+1:f)}
+function col(v){return v===null?"#c4c4d0":"hsl("+Math.round((v-1)*13.3)+",78%,40%)"}
+function f2(x){return x===null?"?":x.toFixed(2).replace(".",",")}
+function ring(v,s){return '<span class="ring" style="background:'+col(v)+(s?";width:"+s+"px;height:"+s+"px":"")+'">'+(v===null?"?":v)+'</span>'}
+function stats(){var p=[];U.subjects.forEach(function(s){var v=pr(avg(s.m));if(v!==null)p.push(v)});
+ return{n:U.subjects.length,k:p.length,w:p.length?Math.min.apply(null,p):null,b:p.length?Math.max.apply(null,p):null,o:p.length?p.reduce(function(a,b){return a+b},0)/p.length:null}}
+/* views */
+function draw(){var h="";
+ if(T==="subj")h=vSubj();else if(T==="calc")h=vCalc();else if(T==="stat")h=vStat();else if(T==="diary")h=vDiary();else h=vMe();
+ $("view").innerHTML=h;
+ document.querySelectorAll("#tb button").forEach(function(b){b.classList.toggle("on",b.dataset.t===T)})}
+document.querySelectorAll("#tb button").forEach(function(b){b.onclick=function(){T=b.dataset.t;draw();window.scrollTo(0,0)}});
+function vSubj(){var s=stats(),h='<div class="hd"><h2>Предметы</h2><button class="ib" onclick="addS()">＋</button></div><div class="pad">';
+ h+='<div class="mut" style="margin:8px 4px 0;font-size:15px">Итог по прогнозам</div><div class="sum"><div class="nums"><div><b>'+s.n+'</b><small>ПРЕДМ.</small></div><div><b>'+s.k+'</b><small>ПРОГНОЗ</small></div><div><b>'+(s.w===null?"–":s.w)+'</b><small>ХУДШ.</small></div><div><b>'+(s.b===null?"–":s.b)+'</b><small>ЛУЧШ.</small></div></div><div class="pg">'+'<span class="ring" style="background:'+col(s.o===null?null:Math.round(s.o))+';width:62px;height:62px;font-size:18px">'+f2(s.o)+'</span><small>ПРОГНОЗ</small></div></div>';
+ if(!U.subjects.length)h+='<div class="empty">Пока пусто. Добавь предмет кнопкой ＋ и поставь отметки.<br><br><button class="btn g" onclick="demo()">Заполнить примером</button></div>';
+ U.subjects.forEach(function(x,i){var v=pr(avg(x.m));
+  h+='<div class="sj" onclick="openS('+i+')"><div><h3>'+esc(x.n)+'<span class="cnt">'+x.m.length+'</span></h3><div class="seg">'+x.m.map(function(m){return '<i style="background:'+col(m.v)+'"></i>'}).join("")+'</div></div><div class="pg">'+ring(v)+'<small>ПРОГНОЗ</small></div></div>'});
+ return h+"</div>"}
+function vCalc(){var x=U.subjects[CS],a=x?avg(x.m):null,h='<div class="hd"><h2>Калькулятор</h2></div><div class="pad">';
+ if(!x)return h+'<div class="empty">Сначала добавь предмет на вкладке «Предметы».</div></div>';
+ h+='<select onchange="CS=+this.value;draw()">'+U.subjects.map(function(s,i){return '<option value="'+i+'"'+(i===CS?" selected":"")+'>'+esc(s.n)+'</option>'}).join("")+'</select>';
+ h+='<div class="calc"><div><div class="sq">'+f2(a)+'</div><div class="mut" style="text-align:center;margin-top:6px">СР. БАЛЛ</div></div><span style="font-size:28px;color:var(--mut)">→</span><div style="text-align:center">'+ring(pr(a),90)+'<div class="mut" style="margin-top:6px">ПРОГНОЗ</div></div></div>';
+ h+='<div class="chips">'+x.m.map(function(m){return '<div class="chip" style="background:'+col(m.v)+'">'+m.v+'</div>'}).join("")+'</div><div class="keys">';
+ [10,9,8,7,6,5,4,3,2,1].forEach(function(n){h+='<button onclick="addM('+n+')">'+n+'</button>'});
+ return h+'<button onclick="undo()">⌫</button></div></div>'}
+function addM(v){U.subjects[CS].m.push({v:v,d:Date.now()});sv();draw()}
+function undo(){U.subjects[CS].m.pop();sv();draw()}
+function vStat(){var all=[],d=[0,0,0,0,0,0,0,0,0,0,0];U.subjects.forEach(function(s){s.m.forEach(function(m){all.push(m);d[m.v]++})});
+ var h='<div class="hd"><h2>Аналитика</h2></div><div class="pad">';
+ if(!all.length)return h+'<div class="empty">Нет отметок: аналитике пока нечего показывать.</div></div>';
+ all.sort(function(a,b){return a.d-b.d});var run=0,pts=[];all.forEach(function(m,i){run+=m.v;pts.push(run/(i+1))});
+ var W=320,H=110,mx=10,mn=1,path=pts.map(function(p,i){return(pts.length===1?W/2:i*(W/(pts.length-1))).toFixed(1)+","+(H-(p-mn)/(mx-mn)*H).toFixed(1)}).join(" ");
+ h+='<div class="card"><h3>Динамика среднего балла</h3><div class="mut">Сейчас '+f2(pts[pts.length-1])+' по '+all.length+' отметкам</div><svg viewBox="-6 -6 '+(W+12)+' '+(H+12)+'" style="width:100%;margin-top:8px"><polyline fill="none" stroke="var(--ac)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+path+'"/></svg></div>';
+ var mxc=Math.max.apply(null,d);h+='<div class="card"><h3>Распределение отметок</h3><div class="bars">';
+ for(var i=1;i<=10;i++)h+='<div><i style="height:'+(d[i]/mxc*80)+'px;background:'+col(i)+'"></i>'+i+'</div>';
+ h+='</div></div>';
+ var sorted=U.subjects.filter(function(s){return s.m.length}).sort(function(a,b){return avg(a.m)-avg(b.m)}).slice(0,3);
+ h+='<div class="card"><h3>Фокус: что подтянуть</h3>';
+ sorted.forEach(function(s){h+='<div class="set"><span>'+esc(s.n)+'</span><b>'+f2(avg(s.m))+'</b></div><div class="mut">'+need(s)+'</div>'});
+ return h+'</div></div>'}
+function need(s){var n=s.m.length,sum=s.m.reduce(function(a,b){return a+b.v},0),t=s.t;if(!t)return"Поставь цель в карточке предмета.";
+ if(sum/n>=t)return"Цель "+f2(t)+" достигнута. Для удержания хватит "+Math.max(1,Math.ceil(t*(n+1)-sum))+" на следующей.";
+ if(t>=10)return"Цель 10,0 недостижима с текущими отметками.";
+ var k=Math.ceil((t*n-sum)/(10-t));return"До цели "+f2(t)+": нужно "+k+" "+(k===1?"десятка":(k<5?"десятки":"десяток"))+" подряд.";}
+function vDiary(){return '<div class="hd"><h2>Дневник</h2></div><div class="pad"><div class="card"><h3>Подключить электронный дневник</h3><p class="mut">В beta показана демонстрация: реальный импорт появится после согласования доступа с поставщиком дневника.</p><div class="set"><span>e-school</span><span class="mut">демо</span></div><input placeholder="Логин от дневника"><input type="password" placeholder="Пароль"><button class="btn" style="width:100%;margin-top:8px" onclick="demo()">Импортировать демо-отметки</button></div></div>'}
+var DP=null;
+function testIn(){tab('in');$('aMail').value='1234@gmail.com';$('aPass').value='123456';submitAuth()}
+function esLogo(s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#12a58a"/><path d="M24 11 7 19l17 8 17-8z" fill="#fff"/><path d="M14 25v7c0 3 20 3 20 0v-7l-10 5z" fill="#fff" opacity=".85"/></svg>'}
+function pickD(){DP='es';draw()}
+function onD(){U.diary={on:1,t:Date.now()};demo()}
+function syncD(){U.diary.t=Date.now();sv();draw()}
+function offD(){U.diary=null;DP=null;sv();draw()}
+function vDiary(){var h='<div class="hd"><h2>Дневник</h2></div><div class="pad">';
+ if(U.diary&&U.diary.on)return h+'<div class="card"><div style="display:flex;gap:12px;align-items:center">'+esLogo(44)+'<div><h3 style="margin:0">e-school</h3><div class="mut">Подключено (демо) · '+new Date(U.diary.t).toLocaleDateString("ru-RU")+'</div></div></div><div class="row" style="margin-top:14px"><button class="btn" onclick="syncD()">Синхронизировать</button><button class="btn g" onclick="offD()">Отключить</button></div><div class="hint">Beta: импортированы демо-отметки. Реальная синхронизация появится после подключения сервера.</div></div></div>';
+ h+='<div class="mut" style="margin:6px 4px 10px">Выбери сервис электронного дневника</div>';
+ h+='<div class="sj" onclick="pickD()" style="'+(DP==="es"?"outline:2px solid var(--ac)":"")+'"><div style="display:flex;gap:12px;align-items:center">'+esLogo(44)+'<div><h3 style="margin:0">e-school</h3><div class="mut">Доступно в beta</div></div></div><span>›</span></div>';
+ h+='<div class="sj" style="opacity:.55;cursor:default"><div style="display:flex;gap:12px;align-items:center"><div style="width:44px;height:44px;border-radius:12px;background:var(--card2);display:grid;place-items:center;font-size:22px">🔜</div><div><h3 style="margin:0">Другой дневник</h3><div class="mut">Скоро</div></div></div></div>';
+ if(DP==="es")h+='<div class="card"><h3>Вход в e-school</h3><input placeholder="Логин"><input type="password" placeholder="Пароль"><button class="btn" style="width:100%;margin-top:8px" onclick="onD()">Подключить</button><div class="mut" style="margin-top:8px">Демо: данные никуда не отправляются, добавятся примерные отметки.</div></div>';
+ return h+'</div>'}
+function vMe(){return '<div class="hd"><h2>Профиль</h2></div><div class="pad"><div class="card"><h3>'+esc(U.name)+'</h3><div class="mut">'+esc(U.mail)+'</div></div><div class="card"><div class="set"><span>Порог округления</span><select onchange="U.thr=+this.value;sv();draw()">'+[.5,.6,.7,.8,.9].map(function(v){return '<option value="'+v+'"'+(U.thr===v?" selected":"")+'>'+v.toString().replace(".",",")+'</option>'}).join("")+'</select></div><div class="mut">Среднее выше порога округляется вверх. Например, 8,6 при пороге 0,6 даёт 9.</div><div class="set"><span>Тема</span><select onchange="theme(this.value)"><option value="">Системная</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></div></div><div class="row"><button class="btn g" onclick="resetM()">Стереть отметки</button><button class="btn" onclick="out()">Выйти</button></div></div>'}
+function theme(v){if(v)document.documentElement.setAttribute("data-theme",v);else document.documentElement.removeAttribute("data-theme")}
+function resetM(){U.subjects.forEach(function(s){s.m=[]});sv();draw()}
+function demo(){var D=[["Математика",[8,9,8],9],["Биология",[10,10,9],10],["Английский язык",[7,9,8,8,9],9],["История",[9,10,9],10]],t=Date.now()-86400000*30;
+ D.forEach(function(x){var s=U.subjects.filter(function(q){return q.n===x[0]})[0];if(!s){s={n:x[0],m:[],t:x[2]};U.subjects.push(s)}x[1].forEach(function(v,i){s.m.push({v:v,d:t+=86400000*2})})});sv();T="subj";draw()}
+function addS(){$("sp").innerHTML='<h3 style="margin:0 0 10px">Новый предмет</h3><input id="nsn" placeholder="Название"><button class="btn" style="width:100%;margin-top:8px" onclick="saveS()">Добавить</button>';$("sheet").classList.add("on")}
+function saveS(){var v=$("nsn").value.trim();if(!v)return;U.subjects.push({n:v,m:[],t:9});sv();closeS();draw()}
+function openS(i){var s=U.subjects[i],a=avg(s.m);
+ $("sp").innerHTML='<div class="top" style="display:flex;justify-content:space-between;align-items:center"><div><h3 style="margin:0">'+esc(s.n)+'</h3><div class="mut">Средний балл '+f2(a)+'</div></div>'+ring(pr(a))+'</div><div class="chips">'+s.m.map(function(m,j){return '<div class="chip" style="background:'+col(m.v)+'" onclick="delM('+i+','+j+')">'+m.v+'</div>'}).join("")+'</div><div class="mut">Нажми на отметку, чтобы удалить</div><div class="keys" style="grid-template-columns:repeat(5,1fr)">'+[10,9,8,7,6,5,4,3,2,1].map(function(n){return '<button style="font-size:18px;padding:12px 0" onclick="addTo('+i+','+n+')">'+n+'</button>'}).join("")+'</div><div class="card" style="margin-top:12px"><div class="set"><span>Хочу средний балл</span><input type="number" min="1" max="10" step="0.1" value="'+s.t+'" style="width:90px" onchange="setT('+i+',this.value)"></div><div class="hint">🎯 '+(s.m.length?need(s):"Поставь первые отметки, и я посчитаю.")+'</div></div><div class="row"><button class="btn g" onclick="delS('+i+')">Удалить предмет</button><button class="btn" onclick="closeS()">Готово</button></div>';
+ $("sheet").classList.add("on")}
+function addTo(i,v){U.subjects[i].m.push({v:v,d:Date.now()});sv();openS(i);draw()}
+function delM(i,j){U.subjects[i].m.splice(j,1);sv();openS(i);draw()}
+function setT(i,v){v=parseFloat(v);if(!(v>=1&&v<=10))v=9;U.subjects[i].t=v;sv();openS(i)}
+function delS(i){U.subjects.splice(i,1);CS=0;sv();closeS();draw()}
+function closeS(){$("sheet").classList.remove("on");draw()}
+ld();tab("reg");if(DB.cur)enter();
+</script>
+</body>
+</html>
