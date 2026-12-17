@@ -2,8 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>TheMark — отметки, цели, календарь (beta)</title>
-<meta name="claude:search" content="TheMark beta — веб-приложение для школьных отметок в тёмном стиле. Предметы, прогноз итоговой отметки, цели, калькулятор, календарь с отметками по дням, события и напоминания о контрольных, аналитика, подключение электронного дневника."/>
+<title>TheMark — отметки, цели, календарь</title>
+<meta name="claude:search" content="TheMark — веб-приложение для школьных отметок в тёмном стиле. Предметы, прогноз итоговой отметки, цели, калькулятор, календарь с отметками по дням, события и напоминания о контрольных, аналитика, подключение электронного дневника."/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#000;--card:#1c1c22;--card2:#272730;--line:#32323e;--tx:#f4f4f8;--mut:#8b8b9a;--ac:#19c3a1;--ac2:#7c6cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -51,7 +51,7 @@ input[type=checkbox]{width:20px;height:20px;margin:0}
 .pg{text-align:center;min-width:66px}.pg small{display:block;font-size:10px;letter-spacing:.06em;margin-top:6px}.rw{position:relative;display:inline-block}
 .bd{position:absolute;top:-3px;right:-3px;width:20px;height:20px;border-radius:50%;font-size:11px;display:grid;place-items:center;color:#fff}.bd.ok{background:#16a34a}.bd.no{background:#ef4444}
 .tb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(450px,calc(100% - 20px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:28px;display:flex;padding:6px;z-index:5}
-.tb button{flex:1;padding:8px 0;border-radius:22px;font-size:9.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}.tb button.on{background:var(--card2);color:var(--ac);font-weight:700}
+.tb button{flex:1;padding:8px 0;border-radius:22px;font-size:9.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px}.tb button.on{color:var(--ac);font-weight:700}
 .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .empty{text-align:center;color:var(--mut);padding:30px 10px}
 .back{color:var(--ac);font-size:30px;line-height:1;padding:0 6px}
@@ -82,14 +82,14 @@ input[type=checkbox]{width:20px;height:20px;margin:0}
 
 #wipe{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none}
 .sync{text-align:center;color:var(--mut);font-size:11px;padding:8px 16px}
-.vin{animation:vin .38s cubic-bezier(.2,.8,.2,1)}
+.vin{}
 @keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.vin .ring{animation:pop .55s cubic-bezier(.2,1.4,.4,1) both}
+.vin .ring{animation:pop 1s cubic-bezier(.2,1.3,.4,1) both}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-.vin .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.3s .1s ease forwards}
+.vin .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.2s .3s cubic-bezier(.45,.05,.25,1) forwards}
 @keyframes dr{to{stroke-dashoffset:0}}
-.vin .fill{animation:fi 1.3s ease both}@keyframes fi{from{opacity:0}to{opacity:1}}
-.vin .bars i{transform-origin:bottom;animation:gr .8s cubic-bezier(.2,.8,.2,1) both}@keyframes gr{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.vin .fill{animation:fi 2.2s ease both}@keyframes fi{from{opacity:0}to{opacity:1}}
+.vin .bars i{transform-origin:bottom;animation:gr 1.5s cubic-bezier(.22,1,.36,1) both}@keyframes gr{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .vin .seg i{animation:fi .6s ease both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -101,13 +101,74 @@ input[type=checkbox]{width:20px;height:20px;margin:0}
 .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:700;font-size:14px}
 .ev.past{opacity:.55}
 textarea{width:100%;background:var(--card2);border:1px solid transparent;border-radius:14px;padding:14px;margin:5px 0;outline:0;resize:vertical;font:inherit;color:inherit}
+.qa{width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--ac);margin-left:8px;vertical-align:middle;font-size:16px;line-height:1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:none;z-index:10;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 24px);font-size:14px}
+#toast button{color:var(--ac);font-weight:700}
+
+/* --- motion --- */
+:root{--dx:40px}:root[data-vd="l"]{--dx:-40px}
+#view{view-transition-name:vw}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(vw){animation:vo .5s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(vw){animation:vn .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes vo{to{opacity:0;transform:translateX(calc(var(--dx)*-.6)) scale(.985)}}
+@keyframes vn{from{opacity:0;transform:translateX(var(--dx)) scale(.985)}}
+.vin .pad>*,.vin .hd,.vin .big{animation:rise .95s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.vin .pad>*:nth-child(1){animation-delay:0.05s}.vin .pad>*:nth-child(2){animation-delay:0.13s}.vin .pad>*:nth-child(3){animation-delay:0.21s}.vin .pad>*:nth-child(4){animation-delay:0.29s}.vin .pad>*:nth-child(5){animation-delay:0.37s}.vin .pad>*:nth-child(6){animation-delay:0.45s}.vin .pad>*:nth-child(7){animation-delay:0.53s}.vin .pad>*:nth-child(8){animation-delay:0.61s}.vin .pad>*:nth-child(9){animation-delay:0.69s}.vin .pad>*:nth-child(10){animation-delay:0.77s}.vin .pad>*:nth-child(11){animation-delay:0.85s}.vin .pad>*:nth-child(12){animation-delay:0.93s}.vin .bars div:nth-child(1) i{animation-delay:0.29s}.vin .bars div:nth-child(2) i{animation-delay:0.38s}.vin .bars div:nth-child(3) i{animation-delay:0.47s}.vin .bars div:nth-child(4) i{animation-delay:0.56s}.vin .bars div:nth-child(5) i{animation-delay:0.65s}.vin .bars div:nth-child(6) i{animation-delay:0.74s}.vin .bars div:nth-child(7) i{animation-delay:0.83s}.vin .bars div:nth-child(8) i{animation-delay:0.92s}.vin .bars div:nth-child(9) i{animation-delay:1.01s}.vin .bars div:nth-child(10) i{animation-delay:1.10s}
+.ring{position:relative}.rt{font-style:normal}
+.ring svg{position:absolute;inset:-5px;width:calc(100% + 10px);height:calc(100% + 10px);transform:rotate(-90deg);pointer-events:none;overflow:visible}
+.ring .tr{fill:none;stroke:var(--c);stroke-opacity:.2;stroke-width:1.6}
+.ring .arc{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:var(--f) 100}
+.vin .arc{stroke-dasharray:0 100;animation:arcg 1.9s .2s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes arcg{to{stroke-dasharray:var(--f) 100}}
+.ring.big{animation:br 5s 1.5s ease-in-out infinite}
+.vin .ring.big{animation:pop 1s cubic-bezier(.2,1.3,.4,1) both,br 5s 1.6s ease-in-out infinite}
+@keyframes br{50%{box-shadow:0 0 40px -2px var(--c),inset 0 0 0 1px rgba(255,255,255,.1)}}
+.fresh .ring{animation:pop 1.1s cubic-bezier(.2,1.5,.4,1) both,gl 1.7s ease-out}
+@keyframes gl{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 20px transparent}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pls 2.6s ease-out infinite}
+@keyframes pls{from{transform:scale(.8);opacity:.9}to{transform:scale(3.2);opacity:0}}
+.card.sj{transition:transform .6s cubic-bezier(.22,1,.36,1)}.card.sj:active{transform:scale(.97)}
+.pl,.keys button,.btn,.qa,.ib{transition:transform .35s cubic-bezier(.22,1,.36,1),background .4s,color .4s}
+.pl:active,.keys button:active,.qa:active,.ib:active{transform:scale(.9)}
+.tb button{position:relative;z-index:1;transition:color .6s}
+.ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:22px;background:var(--card2);z-index:0;transition:transform .8s cubic-bezier(.22,1,.36,1),width .8s cubic-bezier(.22,1,.36,1)}
+.tb button.on .ic{animation:bob 1s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bob{0%{transform:translateY(7px) scale(.7)}60%{transform:translateY(-3px) scale(1.12)}100%{transform:none}}
+.sheet.on{animation:fi .5s ease both}
+.sheet.on .sp{animation:sup .75s cubic-bezier(.22,1,.36,1) both}
+@keyframes sup{from{transform:translateY(100%)}}
+#toast{animation:tin .6s cubic-bezier(.22,1,.36,1)}
+@keyframes tin{from{opacity:0;transform:translate(-50%,26px)}}
+.lm{width:22px;height:22px;vertical-align:-4px;margin-right:7px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lm circle,.lm path{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.8s ease forwards}.lm path{animation-delay:1s}
+#wlogo{position:fixed;inset:0;display:grid;place-items:center;align-content:center;z-index:51;pointer-events:none;opacity:0;transition:opacity .5s ease;color:#fff;font-weight:800;font-size:38px;letter-spacing:-.03em;text-shadow:0 4px 30px rgba(0,0,0,.25)}
+#wlogo b{color:#fff;opacity:.85}#wlogo .lm{stroke:#fff;width:46px;height:46px;margin:0 0 10px}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;pointer-events:none}
+.o1{width:320px;height:320px;left:-80px;top:80px;background:radial-gradient(circle,var(--ac),transparent 70%);animation:fl1 16s ease-in-out infinite alternate}
+.o2{width:380px;height:380px;right:-120px;top:260px;background:radial-gradient(circle,var(--ac2),transparent 70%);animation:fl2 20s ease-in-out infinite alternate}
+@keyframes fl1{to{transform:translate(90px,130px) scale(1.25)}}@keyframes fl2{to{transform:translate(-100px,-70px) scale(.85)}}
+.lob,.au{position:relative;overflow:hidden}.lob .w,.box{position:relative;z-index:1}
+.waves{position:relative;height:90px;overflow:hidden;margin:6px -20px 0}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%;animation:wv 14s linear infinite}
+.waves svg.b{animation-duration:23s;animation-direction:reverse;opacity:.55}
+@keyframes wv{to{transform:translateX(-50%)}}
+.lob.play .hero h1{animation:rise 1.4s .1s cubic-bezier(.22,1,.36,1) both}
+.lob.play .sub{animation:rise 1.4s .4s cubic-bezier(.22,1,.36,1) both}
+.lob.play .hero>.btn{animation:rise 1.4s .7s cubic-bezier(.22,1,.36,1) both}
+.lob.play .mc:nth-child(1){animation:rise 1.4s .9s cubic-bezier(.22,1,.36,1) both,flt 7s 2.4s ease-in-out infinite alternate}
+.lob.play .mc:nth-child(2){animation:rise 1.4s 1.1s cubic-bezier(.22,1,.36,1) both,flt 8s 2.6s ease-in-out infinite alternate-reverse}
+.lob.play .mc:nth-child(3){animation:rise 1.4s 1.3s cubic-bezier(.22,1,.36,1) both,flt 9s 2.8s ease-in-out infinite alternate}
+@keyframes flt{to{transform:translateY(-9px)}}
+.feat .f{opacity:0;transform:translateY(34px);transition:opacity 1.2s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}.feat .f.in{opacity:1;transform:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js"></script>
 </head>
 <body>
 
-<div class="scr on lob" id="lobby"><div class="w">
-<nav><div class="logo">The<b>Mark</b><span class="beta">beta</span></div><button class="btn g" onclick="startApp()" id="lbIn">Войти</button></nav>
+<div class="scr on lob play" id="lobby"><div class="orb o1"></div><div class="orb o2"></div><div class="w">
+<nav><div class="logo"><svg class="lm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" pathLength="1"/><path d="M7.5 12.5l3 3L16.5 9" pathLength="1"/></svg>The<b>Mark</b></div><button class="btn g" onclick="startApp()" id="lbIn">Войти</button></nav>
 <div class="hero">
 <h1>Отметки.<br><span>Под контролем.</span></h1>
 <p class="sub">Прогноз итоговой отметки, цели, календарь контрольных и подключение электронного дневника. Всё в одном приложении.</p>
@@ -116,29 +177,27 @@ textarea{width:100%;background:var(--card2);border:1px solid transparent;border-
 <div class="mc"><span class="ring" style="--c:hsl(120,72%,46%);width:56px;height:56px;font-size:23px">10</span><div><b>Биология</b><br><small>прогноз</small></div></div>
 <div class="mc"><span class="ring" style="--c:hsl(93,72%,46%);width:56px;height:56px;font-size:23px">8</span><div><b>Английский</b><br><small>прогноз</small></div></div>
 <div class="mc"><span class="ring" style="--c:hsl(53,72%,46%);width:56px;height:56px;font-size:23px">5</span><div><b>Завтра контрольная</b><br><small>🔔 напомним</small></div></div>
-</div></div>
+</div><div class="waves"><svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0,60 C150,10 300,110 450,60 S750,10 900,60 S1050,100 1200,60 C1350,10 1500,110 1650,60 S1950,10 2100,60 S2250,100 2400,60 L2400,120 L0,120Z" fill="#19c3a1" fill-opacity=".22"/></svg><svg class="b" viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0,60 C150,10 300,110 450,60 S750,10 900,60 S1050,100 1200,60 C1350,10 1500,110 1650,60 S1950,10 2100,60 S2250,100 2400,60 L2400,120 L0,120Z" fill="#7c6cff" fill-opacity=".28"/></svg></div></div>
 <div class="feat">
 <div class="f"><i>🔌</i><h3>Дневник</h3><p>Отметки подтягиваются из электронного дневника.</p></div>
 <div class="f"><i>🎯</i><h3>Цели</h3><p>Выбери итог, а мы скажем, что нужно получить.</p></div>
 <div class="f"><i>🗓</i><h3>Календарь</h3><p>Отметки по дням, контрольные и свои события.</p></div>
 <div class="f"><i>📈</i><h3>Аналитика</h3><p>Динамика, распределение, на что обратить внимание.</p></div>
 </div>
-<footer>TheMark · beta для демонстрации · название рабочее</footer>
+<footer>© 2026 TheMark</footer>
 </div></div>
 
-<div class="scr au" id="auth"><div class="box">
-<div class="logo">The<b>Mark</b><span class="beta">beta</span></div>
+<div class="scr au" id="auth"><div class="orb o1"></div><div class="orb o2"></div><div class="box">
+<div class="logo"><svg class="lm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" pathLength="1"/><path d="M7.5 12.5l3 3L16.5 9" pathLength="1"/></svg>The<b>Mark</b></div>
 <div class="tabs"><button id="tReg" class="on" onclick="tab('reg')">Регистрация</button><button id="tIn" onclick="tab('in')">Вход</button></div>
 <input id="aName" placeholder="Имя"><input id="aMail" type="email" placeholder="E-mail"><input id="aPass" type="password" placeholder="Пароль (от 6 символов)">
 <div class="err" id="aErr"></div>
 <button class="btn" style="width:100%" id="aGo" onclick="submitAuth()">Создать профиль</button>
-<button class="btn g" style="width:100%;margin-top:8px" onclick="testIn()">Тестовый вход</button>
-<p class="mut" style="text-align:center;font-size:13px">Beta: данные хранятся в этом браузере.<br>Тест: 1234@gmail.com / 123456</p>
-<button class="btn g" style="width:100%" onclick="go('lobby')">← Назад</button>
+<button class="btn g" style="width:100%;margin-top:10px" onclick="go('lobby')">← Назад</button>
 </div></div>
 
-<div class="scr" id="app"><header class="top"><div class="logo">The<b>Mark</b><span class="beta">beta</span></div><div class="tr"><span class="slg">Control your marks</span><button class="av" id="av" onclick="T='me';draw(1)">T</button></div></header><div id="view"></div><div id="sync" class="sync"></div>
-<div class="tb" id="tb">
+<div class="scr" id="app"><header class="top"><div class="logo"><svg class="lm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" pathLength="1"/><path d="M7.5 12.5l3 3L16.5 9" pathLength="1"/></svg>The<b>Mark</b></div><div class="tr"><span class="slg">Control your marks</span><button class="av" id="av" onclick="T='me';draw(1)">T</button></div></header><div id="view"></div><div id="sync" class="sync"></div>
+<div class="tb" id="tb"><span class="ind" id="ind"></span>
 <button data-t="subj" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>Предметы</button>
 <button data-t="calc"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Калькулятор</button>
 <button data-t="cal"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Календарь</button>
@@ -147,14 +206,16 @@ textarea{width:100%;background:var(--card2);border:1px solid transparent;border-
 <button data-t="me"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Профиль</button>
 </div></div>
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeS()"><div class="sp" id="sp"></div></div>
+<div id="toast"></div>
 
+<div id="wlogo"><svg class="lm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" pathLength="1"/><path d="M7.5 12.5l3 3L16.5 9" pathLength="1"/></svg><div>The<b>Mark</b></div></div>
 <svg id="wipe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c3a1"/><stop offset="1" stop-color="#7c6cff"/></linearGradient></defs><path id="wp" d="" fill="url(#wg)"/></svg>
 <script>
 const KEY="themark_beta2",$=i=>document.getElementById(i);
 const SB_URL="https://vrwoaczpiwbhbggsrsbm.supabase.co",SB_KEY="sb_publishable_jedngKdLoFERInG9T9OwGw_X5MB-C0X";
 let sb=null;try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){console.warn("Supabase недоступен",e)}
 let SQ=Promise.resolve(),cloudOk=false,SYNC="",WB=false;
-let DB={users:[],cur:null},U=null,T="subj",SM="p",CUR=-1,CAL={y:0,m:0,sel:null},CC={sj:-1,ex:[]},mode="reg",DP=null,ADT="",SH={};
+let DB={users:[],cur:null},U=null,T="subj",SM="p",CUR=-1,CAL={y:0,m:0,sel:null},CC={sj:0,ex:[]},mode="reg",DP=null,ADT="",SH={};
 const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],MG=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
 const pad=n=>String(n).padStart(2,"0"),dstr=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`},pd=s=>new Date(s+"T12:00:00").getTime(),today=()=>dstr(Date.now());
 const nice=s=>{const d=new Date(s+"T12:00:00");return `${d.getDate()} ${MG[d.getMonth()]}`};
@@ -166,24 +227,22 @@ function ld(){let r=null;try{r=localStorage.getItem(KEY)}catch(e){}
 function mig(u){u.ev=u.ev||[];u.thr=u.thr||.5;u.subjects.forEach(s=>{if(s.g==null)s.g=Math.min(10,Math.round(s.t||9));s.m.forEach(m=>{if(!m.d)m.d=Date.now()})})}
 function sv(){const j=JSON.stringify(DB);try{localStorage.setItem(KEY,j)}catch(e){}try{window.name="TM:"+j}catch(e){}if(U&&U.cloud&&cloudOk&&sb)cloudSave()}
 function setSync(t){SYNC=t;const el=$("sync");if(el&&U&&U.cloud)el.textContent=t}
-function cloudSave(){const uid=U.uid,payload={subjects:U.subjects,ev:U.ev,thr:U.thr,diary:U.diary||null,dm:U.dm||0};setSync("Сохраняем…");
+function cloudSave(){const uid=U.uid,payload={subjects:U.subjects,ev:U.ev,thr:U.thr,diary:U.diary||null,dm:U.dm||0,dw:U.dw||0};setSync("Сохраняем…");
  SQ=SQ.then(async()=>{const r=await sb.from("themark_data").upsert({user_id:uid,data:payload,updated_at:new Date().toISOString()},{onConflict:"user_id"});setSync(r.error?"Не удалось сохранить: "+r.error.message:"Сохранено в аккаунте")}).catch(x=>setSync("Нет связи с сервером, изменения не сохранены"))}
 function wpath(b,up){let d=up?"M0,0":"M0,100";for(let i=0;i<=20;i++){const y=b+7*Math.sin(i/20*9.42+b/12);d+=` L${i*5},${y.toFixed(1)}`}return d+(up?" L100,0Z":" L100,100Z")}
-function wipe(cb){if(WB||matchMedia("(prefers-reduced-motion: reduce)").matches){cb();return}WB=true;const sv_=$("wipe"),p=$("wp");sv_.style.display="block";const D=420,E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function wipe(cb){if(WB||matchMedia("(prefers-reduced-motion: reduce)").matches){cb();return}WB=true;const sv_=$("wipe"),p=$("wp");sv_.style.display="block";const D=650,E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  const run=(a,b,up,done)=>{const t0=performance.now();(function f(now){const t=Math.min(1,(now-t0)/D);p.setAttribute("d",wpath(a+(b-a)*E(t),up));if(t<1)requestAnimationFrame(f);else done()})(t0)};
- run(112,-14,false,()=>{cb();run(112,-14,true,()=>{sv_.style.display="none";WB=false})})}
-function show(id){["lobby","auth","app"].forEach(x=>$(x).classList.toggle("on",x===id));window.scrollTo(0,0)}
+ const lg=$("wlogo");run(112,-14,false,()=>{lg.style.opacity=1;cb();setTimeout(()=>{lg.style.opacity=0;run(112,-14,true,()=>{sv_.style.display="none";WB=false})},520)})}
+function show(id){["lobby","auth","app"].forEach(x=>$(x).classList.toggle("on",x===id));window.scrollTo(0,0);if(id==="lobby"){const l=$("lobby");l.classList.remove("play");void l.offsetWidth;l.classList.add("play")}if(id==="app"){moveInd();setTimeout(cu,60)}}
 function go(id){wipe(()=>show(id))}
 function startApp(){if(U){go("app");return}DB.cur&&DB.users.some(u=>u.mail===DB.cur)?enter():go("auth")}
 function tab(m){mode=m;$("tReg").classList.toggle("on",m==="reg");$("tIn").classList.toggle("on",m==="in");$("aName").style.display=m==="reg"?"block":"none";$("aGo").textContent=m==="reg"?"Создать профиль":"Войти";$("aErr").textContent=""}
 function sha(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join(""))}catch(e){return Promise.resolve(btoa(unescape(encodeURIComponent(s))))}}
-function testIn(){tab("in");$("aMail").value="1234@gmail.com";$("aPass").value="123456";submitAuth()}
-function authErr(m){m=String(m||"");if(/Invalid login/i.test(m))return"Неверная почта или пароль";if(/already registered/i.test(m))return"Этот e-mail уже зарегистрирован. Войди в аккаунт";if(/Password should/i.test(m))return"Пароль слишком простой";if(/not confirmed/i.test(m))return"Подтверди e-mail по письму и войди снова";if(/Failed to fetch|NetworkError|Load failed/i.test(m))return"Нет связи с сервером. Для показа нажми «Тестовый вход»";return m||"Не удалось войти"}
+function authErr(m){m=String(m||"");if(/Invalid login/i.test(m))return"Неверная почта или пароль";if(/already registered/i.test(m))return"Этот e-mail уже зарегистрирован. Войди в аккаунт";if(/Password should/i.test(m))return"Пароль слишком простой";if(/not confirmed/i.test(m))return"Подтверди e-mail по письму и войди снова";if(/Failed to fetch|NetworkError|Load failed/i.test(m))return"Нет связи с сервером. Проверь интернет и попробуй снова";return m||"Не удалось войти"}
 async function submitAuth(){const n=$("aName").value.trim(),m=$("aMail").value.trim().toLowerCase(),p=$("aPass").value,e=$("aErr");
  if(!/^\S+@\S+\.\S+$/.test(m)){e.textContent="Введите корректный e-mail";return}
  if(p.length<6){e.textContent="Пароль минимум 6 символов";return}
  if(mode==="reg"&&!n){e.textContent="Введите имя";return}
- if(m==="1234@gmail.com"&&p==="123456"){let t=DB.users.find(x=>x.mail===m);if(!t){t={name:"Тест",mail:m,h:"test",subjects:[],ev:[],thr:.5};DB.users.push(t)}DB.cur=m;sv();enter();return}
  const b=$("aGo");b.disabled=true;e.textContent="";
  try{
   if(sb){let r;if(mode==="reg")r=await sb.auth.signUp({email:m,password:p,options:{data:{full_name:n}}});else r=await sb.auth.signInWithPassword({email:m,password:p});
@@ -203,7 +262,7 @@ function conv(st){const T2={test:"Контрольная",homework:"Другое
 async function enterCloud(au){let st={},err=null;
  try{const r=await sb.from("themark_data").select("data").eq("user_id",au.id).maybeSingle();if(r.error)err=r.error.message;else st=conv((r.data&&r.data.data)||{})}catch(x){err=x.message}
  const meta=au.user_metadata||{};
- U={cloud:1,uid:au.id,name:meta.full_name||meta.name||au.email,mail:au.email,subjects:Array.isArray(st.subjects)?st.subjects:[],ev:Array.isArray(st.ev)?st.ev:[],thr:st.thr||.5,diary:st.diary||null,dm:st.dm||0};
+ U={cloud:1,uid:au.id,name:meta.full_name||meta.name||au.email,mail:au.email,subjects:Array.isArray(st.subjects)?st.subjects:[],ev:Array.isArray(st.ev)?st.ev:[],thr:st.thr||.5,diary:st.diary||null,dm:st.dm||0,dw:st.dw||0};
  mig(U);cloudOk=!err;SYNC=err?"Не удалось загрузить данные: "+err+". Работаем офлайн, в аккаунт не сохраняется.":"Сохранено в аккаунте";
  T="subj";CUR=-1;go("app");draw(1);checkNotify();if(!err&&!(st.subjects))sv()}
 async function out(){const w=U;U=null;if(w&&w.cloud&&sb){try{await sb.auth.signOut()}catch(e){}}DB.cur=null;sv();go("lobby");$("lbIn").textContent="Войти"}
@@ -212,7 +271,9 @@ const avg=a=>a.length?a.reduce((x,y)=>x+y.v,0)/a.length:null;
 const pr=a=>{if(a===null)return null;const f=Math.floor(a);return Math.min(10,a-f>=U.thr?f+1:f)};
 const col=v=>v===null?"#8b8b9a":`hsl(${Math.round((v-1)*13.3)},72%,46%)`;
 const f2=x=>x===null?"?":x.toFixed(2).replace(".",",");
-const ring=(v,s=62,txt)=>`<span class="ring" style="--c:${col(v)};width:${s}px;height:${s}px;font-size:${txt?s*.29:s*.42}px">${txt??(v===null?"?":v)}</span>`;
+const ring=(v,s=62,txt)=>{const big=s>=56,num=v!==null&&v!==undefined,tv=txt!=null?parseFloat(String(txt).replace(",",".")):(num?v:NaN),ok=big&&!isNaN(tv),dec=txt&&String(txt).includes(",")?2:0;
+ const arc=big?`<svg viewBox="0 0 40 40"><circle class="tr" cx="20" cy="20" r="18.2"/><circle class="arc" cx="20" cy="20" r="18.2" pathLength="100" style="--f:${ok?Math.max(0,Math.min(10,tv))*10:0}"/></svg>`:"";
+ return `<span class="ring${big?" big":""}" style="--c:${col(v)};width:${s}px;height:${s}px;font-size:${txt?s*.29:s*.42}px">${arc}<i class="rt"${ok?` data-n="${tv}" data-d="${dec}"`:""}>${txt??(v===null?"?":v)}</i></span>`};
 const needAvg=g=>g-1+U.thr;
 function need(s){const n=s.m.length,sum=s.m.reduce((a,b)=>a+b.v,0),na=needAvg(s.g);
  if(!n)return `Для итога ${s.g} нужен средний балл ${f2(na)}.`;
@@ -222,53 +283,71 @@ function need(s){const n=s.m.length,sum=s.m.reduce((a,b)=>a+b.v,0),na=needAvg(s.
 function smooth(p){let d=`M${p[0][0]},${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=` C${b[0]+(c[0]-a[0])/6},${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6},${c[1]-(e[1]-b[1])/6} ${c[0]},${c[1]}`}return d}
 function dyn(v,nl){if(v.length<2)return `<div class="mut" style="padding:14px 0">Нужно минимум 2 отметки для графика.</div>`;
  const X0=34,X1=332,Y0=10,Y1=150,x=i=>X0+i*(X1-X0)/(v.length-1),y=t=>Y1-(Math.max(1,Math.min(10,t))-1)/9*(Y1-Y0),p=v.map((t,i)=>[x(i),y(t)]),d=smooth(p);
- return `<svg viewBox="0 0 340 162" style="width:100%"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c3a1" stop-opacity=".35"/><stop offset="1" stop-color="#19c3a1" stop-opacity="0"/></linearGradient><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#19c3a1"/></linearGradient></defs>${[1,3,5,7,9,10].map(t=>`<text x="0" y="${y(t)+4}" fill="#8b8b9a" font-size="11">${t}</text>`).join("")}${nl?`<line x1="${X0}" x2="${X1}" y1="${y(nl)}" y2="${y(nl)}" stroke="#8b8b9a" stroke-dasharray="4 4"/>`:""}<path class="fill" d="${d} L${X1},${Y1} L${X0},${Y1}Z" fill="url(#gf)"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#gs)" stroke-width="3.5" stroke-linecap="round"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#000" stroke="#19c3a1" stroke-width="2"/>`).join("")}</svg>`}
+ return `<svg viewBox="0 0 340 162" style="width:100%"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c3a1" stop-opacity=".35"/><stop offset="1" stop-color="#19c3a1" stop-opacity="0"/></linearGradient><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#19c3a1"/></linearGradient></defs>${[1,3,5,7,9,10].map(t=>`<text x="0" y="${y(t)+4}" fill="#8b8b9a" font-size="11">${t}</text>`).join("")}${nl?`<line x1="${X0}" x2="${X1}" y1="${y(nl)}" y2="${y(nl)}" stroke="#8b8b9a" stroke-dasharray="4 4"/>`:""}<path class="fill" d="${d} L${X1},${Y1} L${X0},${Y1}Z" fill="url(#gf)"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#gs)" stroke-width="3.5" stroke-linecap="round"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="#000" stroke="#19c3a1" stroke-width="2"/>`).join("")}<circle class="pulse" cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}" r="5" fill="none" stroke="#19c3a1" stroke-width="1.5"/></svg>`}
 function dist(v){const c=Array(11).fill(0);v.forEach(t=>c[t]++);const mx=Math.max(1,...c);return `<div class="bars">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div style="--c:${col(i)}">${c[i]?`<b>${c[i]}</b>`:""}<i style="height:${c[i]?8+c[i]/mx*80:4}px;${c[i]?"":"opacity:.25"}"></i>${i}</div>`).join("")}</div>`}
 /* draw */
-function draw(a){let h;if(T==="subj")h=CUR>=0&&U.subjects[CUR]?vPage():vSubj();else h={calc:vCalc,cal:vCal,ev:vEvents,stat:vStat,me:vMe}[T]();const v=$("view");v.className="";v.innerHTML=h;if(a){void v.offsetWidth;v.className="vin"}$("sync").textContent=U.cloud?SYNC:"Локальный режим: данные в этом браузере";$("av").textContent=(U.name||"?").trim().charAt(0).toUpperCase()||"?";document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.t===T))}
-document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{T=b.dataset.t;if(T==="subj")CUR=-1;draw(1);window.scrollTo(0,0)});
+let VD="r",FRESH=0;const ORD=["subj","calc","cal","ev","stat","me"];
+function render(a){let h;if(T==="subj")h=CUR>=0&&U.subjects[CUR]?vPage():vSubj();else h={calc:vCalc,cal:vCal,ev:vEvents,stat:vStat,me:vMe}[T]();FRESH=0;const v=$("view");v.className="";v.innerHTML=h;if(a){void v.offsetWidth;v.className="vin";window.scrollTo(0,0);cu()}
+ $("sync").textContent=U.cloud?SYNC:"Офлайн-режим: данные хранятся только на этом устройстве";$("av").textContent=(U.name||"?").trim().charAt(0).toUpperCase()||"?";document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.t===T));moveInd()}
+function draw(a){if(a&&$("app").classList.contains("on")&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.vd=VD;try{document.startViewTransition(()=>render(a));return}catch(e){}}render(a)}
+function moveInd(){const b=document.querySelector("#tb button.on"),i=$("ind");if(!b||!i||!b.offsetWidth)return;i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}
+function cu(){if(!$("app").classList.contains("on")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("#view .ring .rt[data-n]").forEach(e=>{const n=+e.dataset.n,d=+e.dataset.d,t0=performance.now(),fin=d?n.toFixed(2).replace(".",","):String(n);(function f(now){const t=Math.min(1,(now-t0)/1500),x=n*(1-Math.pow(1-t,3));e.textContent=t<1?(d?x.toFixed(2).replace(".",","):String(Math.round(x))):fin;if(t<1)requestAnimationFrame(f)})(t0)})}
+addEventListener("resize",moveInd);
+document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{const ni=ORD.indexOf(b.dataset.t),oi=ORD.indexOf(T);if(ni===oi&&(T!=="subj"||CUR<0))return;VD=ni>=oi?"r":"l";T=b.dataset.t;if(T==="subj")CUR=-1;draw(1)});
 function stats(){const p=[],g=[];U.subjects.forEach(s=>{const v=pr(avg(s.m));if(v!==null)p.push(v);g.push(s.g)});const o=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;return{n:U.subjects.length,p,g,po:o(p),go:o(g)}}
 const upc=()=>{const t=today();return U.ev.filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||""))<(b.date+(b.time||""))?-1:1)};
 const when=d=>d===today()?"Сегодня":d===dstr(Date.now()+864e5)?"Завтра":nice(d);
 const EI={"Контрольная":"📝","Экзамен":"🎓","Домашнее задание":"📚","Напоминание":"🔔","Другое":"📌"};
-function evRow(e,edit){const soon=e.date>=today()&&e.date<=dstr(Date.now()+864e5);return `<div class="ev${soon?" soon":""}${e.date<today()?" past":""}"><span class="ei">${EI[e.type]||"📌"}</span><div class="et"><b>${esc(e.title)}</b><br><small>${e.type} · ${when(e.date)}${e.time?" · "+e.time:""}${e.subj?" · "+esc(e.subj):""}${e.remind?" · 🔔":""}</small>${e.note?`<br><small>${esc(e.note)}</small>`:""}</div>${edit?`<button class="btn g" style="padding:8px 12px;font-size:13px" onclick="evForm(${e.id})">Изменить</button>`:""}</div>`}
+function evRow(e,edit){const soon=e.date>=today()&&e.date<=dstr(Date.now()+864e5);return `<div class="ev${soon?" soon":""}${e.date<today()?" past":""}"><span class="ei">${EI[e.type]||"📌"}</span><div class="et"><b>${esc(e.title)}</b><br><small>${e.type} · ${when(e.date)}${e.time?" · "+e.time:""}${e.subj?" · "+esc(e.subj):""}${e.remind?" · 🔔":""}</small>${e.note?`<br><small>${esc(e.note)}</small>`:""}</div>${edit?`<button class="btn g" style="padding:8px 12px;font-size:13px" onclick="evForm(${e.id})">Изменить</button><button class="ib" style="width:34px;height:34px;font-size:14px;color:var(--mut)" onclick="evDel(${e.id})">✕</button>`:""}</div>`}
 function vSubj(){const s=stats(),a=SM==="p"?s.p:s.g,o=SM==="p"?s.po:s.go,u=upc().slice(0,3);
  let h=`<div class="hd"><h2>Предметы</h2><button class="ib" onclick="addS()">＋</button></div><div class="pad">`;
  if(u.length)h+=`<div class="sec">Ближайшие события</div><div class="card" style="padding:6px 18px">${u.map(e=>evRow(e)).join("")}</div>`;
  h+=`<div class="sec">Итог по ${SM==="p"?"прогнозам":"целям"} <small>· нажми, чтобы переключить</small></div><div class="card sum" onclick="SM=SM==='p'?'g':'p';draw()"><div class="nums"><div><b>${s.n}</b><small>ПРЕДМ.</small></div><div><b>${a.length}</b><small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЕЙ"}</small></div><div><b>${a.length?Math.min(...a):"–"}</b><small>ХУДШ.</small></div><div><b>${a.length?Math.max(...a):"–"}</b><small>ЛУЧШ.</small></div></div><div class="pg">${ring(o,66,f2(o))}<small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЬ"}</small></div></div>`;
- if(!U.subjects.length)h+=`<div class="empty">Пока пусто. Добавь предмет кнопкой ＋ и поставь отметки.<br><br><button class="btn g" onclick="demo()">Заполнить примером</button></div>`;
+ if(!U.subjects.length)h+=`<div class="empty">Пока пусто. Добавь предмет кнопкой ＋ и поставь отметки.<br><br><button class="btn" onclick="addS()">Добавить предмет</button></div>`;
  U.subjects.forEach((x,i)=>{const p=pr(avg(x.m)),ok=p!==null&&p>=x.g;
-  h+=`<div class="card sj" onclick="CUR=${i};ADT=today();draw(1);window.scrollTo(0,0)"><div><h3>${esc(x.n)}<span class="cnt">${x.m.length}</span></h3><div class="seg">${x.m.map(m=>`<i style="background:${col(m.v)}"></i>`).join("")}</div></div><div class="pg"><div class="rw">${SM==="p"?ring(p):ring(x.g)+(x.m.length?`<b class="bd ${ok?"ok":"no"}">${ok?"✓":"✕"}</b>`:"")}</div><small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЬ"}</small></div></div>`});
+  h+=`<div class="card sj" onclick="VD='r';CUR=${i};ADT=today();draw(1)"><div><h3>${esc(x.n)}<span class="cnt">${x.m.length}</span><button class="qa" onclick="event.stopPropagation();qAdd(${i})">＋</button></h3><div class="seg">${x.m.map(m=>`<i style="background:${col(m.v)}"></i>`).join("")}</div></div><div class="pg"><div class="rw">${SM==="p"?ring(p):ring(x.g)+(x.m.length?`<b class="bd ${ok?"ok":"no"}">${ok?"✓":"✕"}</b>`:"")}</div><small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЬ"}</small></div></div>`});
  return h+"</div>"}
 function vPage(){const s=U.subjects[CUR],n=s.m.length,a=avg(s.m),p=pr(a),na=needAvg(s.g),vs=s.m.slice().sort((x,y)=>x.d-y.d),ok=p!==null&&p>=s.g,diff=a===null?null:a-na;
- let h=`<div class="hd"><button class="back" onclick="CUR=-1;draw(1)">‹</button><span></span></div><div class="big">${esc(s.n)}</div><div class="pad">
+ let h=`<div class="hd"><button class="back" onclick="VD='l';CUR=-1;draw(1)">‹</button><span></span></div><div class="big">${esc(s.n)}</div><div class="pad">
  <div class="sec">Статистика оценок</div><div class="card st"><div class="n">${n}<small>ОЦЕНОК</small></div><div class="n">${n?Math.min(...s.m.map(m=>m.v)):"–"}<small>ХУДШ.</small></div><div class="n">${n?Math.max(...s.m.map(m=>m.v)):"–"}<small>ЛУЧШ.</small></div><div class="pg">${ring(a===null?null:Math.round(a),64,f2(a))}<small>СР. БАЛЛ</small></div><div class="pg">${ring(p,64)}<small>ИТОГ</small></div></div>
  <div class="sec">Цель и прогноз</div><div class="card"><div class="gl"><div style="text-align:center"><span class="bx">${f2(a)}</span><br><small>СР. БАЛЛ</small></div><span class="ar mut">→</span><div style="text-align:center"><div class="df ${diff!==null&&diff<0?"neg":"pos"}">${diff===null?"":(diff>=0?"+":"")+f2(diff)}</div><span class="bx">${f2(na)}</span><br><small>НУЖНО</small></div><div class="pg">${ring(p)}<small>ПРОГНОЗ</small></div><div class="pg"><div class="rw">${ring(s.g)}${n?`<b class="bd ${ok?"ok":"no"}">${ok?"✓":"✕"}</b>`:""}</div><small>ЦЕЛЬ</small></div></div>
  <div class="mut" style="margin-top:14px;font-size:13px">Выбери цель: любая итоговая отметка от 0 до 10</div><div class="pills">${[0,1,2,3,4,5,6,7,8,9,10].map(g=>`<button class="pl${g===s.g?" on":""}" style="--c:${col(g)}" onclick="setG(${g})">${g}</button>`).join("")}</div><div class="hint">🎯 ${need(s)}</div></div>
- <div class="sec">Все оценки</div><div class="card">${n?`<div class="marks">${s.m.map((m,j)=>`<span onclick="editMk(${j})">${ring(m.v,48)}</span>`).join("")}</div><div class="mut" style="font-size:12px;margin-top:10px">Нажми на отметку, чтобы изменить или удалить</div>`:`<div class="mut">Пока нет отметок.</div>`}</div>
- <div class="sec">Добавить отметку</div><div class="card"><input type="date" value="${ADT}" onchange="ADT=this.value"><div class="pills">${[10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="pl" style="--c:${col(v)}" onclick="addMk(${v})">${v}</button>`).join("")}</div></div>
+ <div class="sec">Все оценки</div><div class="card">${n?`<div class="marks">${s.m.map((m,j)=>`<span class="${FRESH&&j===s.m.length-1?"fresh":""}" onpointerdown="lpS(${j})" onpointerup="lpE()" onpointerleave="lpE()" onpointercancel="lpE()" onclick="lpC(${j})" oncontextmenu="return false" style="cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">${ring(m.v,48)}</span>`).join("")}</div><div class="mut" style="font-size:12px;margin-top:10px">Нажми на отметку, чтобы удалить (можно вернуть). Удерживай, чтобы изменить дату или оценку.</div>`:`<div class="mut">Пока нет отметок.</div>`}</div>
+ <div class="sec">Добавить отметку</div><div class="card"><div class="pills">${[10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="pl" style="--c:${col(v)}" onclick="addMk(${v})">${v}</button>`).join("")}</div><div class="set" style="border:0;padding-bottom:0"><small>Дата отметки</small><input type="date" value="${ADT}" onchange="ADT=this.value" style="width:auto;margin:0"></div></div>
  <div class="sec">Динамика оценок</div><div class="card">${dyn(vs.map(m=>m.v),na)}</div>
  <div class="sec">Распределение оценок</div><div class="card">${dist(s.m.map(m=>m.v))}</div>
  <button class="btn g" style="width:100%;color:#ff6b6b" onclick="delS()">Удалить предмет</button></div>`;return h}
 function setG(g){U.subjects[CUR].g=g;sv();draw()}
-function addMk(v){U.subjects[CUR].m.push({v,d:pd(ADT||today())});sv();draw()}
+function addMk(v){FRESH=1;U.subjects[CUR].m.push({v,d:pd(ADT||today())});sv();draw()}
 function pillsH(cur,fn){return [10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="pl${v===cur?" on":""}" style="--c:${col(v)}" onclick="${fn}(${v})">${v}</button>`).join("")}
 function editMk(j){const m=U.subjects[CUR].m[j];SH={j,v:m.v,d:dstr(m.d)};rEdit();$("sheet").classList.add("on")}
 function rEdit(){$("sp").innerHTML=`<h3>Отметка</h3><div class="pills">${pillsH(SH.v,"pickV")}</div><input type="date" value="${SH.d}" onchange="SH.d=this.value"><div class="row"><button class="btn g" onclick="delMk()">Удалить</button><button class="btn" onclick="saveMk()">Сохранить</button></div>`}
 function pickV(v){SH.v=v;rEdit()}
 function saveMk(){const m=U.subjects[CUR].m[SH.j];m.v=SH.v;m.d=pd(SH.d||today());sv();closeS()}
 function delMk(){U.subjects[CUR].m.splice(SH.j,1);sv();closeS()}
-function delS(){U.subjects.splice(CUR,1);CUR=-1;sv();draw()}
-function addS(){$("sp").innerHTML=`<h3>Новый предмет</h3><input id="nsn" placeholder="Название"><button class="btn" style="width:100%;margin-top:8px" onclick="saveS()">Добавить</button>`;$("sheet").classList.add("on")}
-function saveS(){const v=$("nsn").value.trim();if(!v)return;U.subjects.push({n:v,m:[],g:9});sv();closeS()}
+let TT=0,LPT=0,LPF=false;
+function toast(msg,undo){const t=$("toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button id="tu">Вернуть</button>`:""}`;t.style.display="flex";if(undo)$("tu").onclick=()=>{undo();t.style.display="none";clearTimeout(TT)};clearTimeout(TT);TT=setTimeout(()=>t.style.display="none",5000)}
+function lpS(j){LPF=false;clearTimeout(LPT);LPT=setTimeout(()=>{LPF=true;editMk(j)},500)}
+function lpE(){clearTimeout(LPT)}
+function lpC(j){if(LPF){LPF=false;return}const s=U.subjects[CUR],m=s.m.splice(j,1)[0];sv();draw();toast(`Отметка ${m.v} удалена`,()=>{s.m.splice(j,0,m);sv();draw()})}
+function qAdd(i){const s=U.subjects[i];$("sp").innerHTML=`<h3>${esc(s.n)}</h3><div class="mut" style="font-size:13px">Нажми отметку, она добавится сразу</div><div class="pills">${[10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="pl" style="--c:${col(v)}" onclick="qMk(${i},${v})">${v}</button>`).join("")}</div>`;$("sheet").classList.add("on")}
+function qMk(i,v){const s=U.subjects[i];s.m.push({v,d:Date.now()});sv();closeS();toast(`${v} добавлена в «${s.n}»`,()=>{s.m.pop();sv();draw()})}
+function evDel(id){const i=U.ev.findIndex(e=>e.id===id),e=U.ev.splice(i,1)[0];sv();draw();toast("Событие удалено",()=>{U.ev.splice(i,0,e);sv();draw()})}
+function delS(){const i=CUR,s=U.subjects.splice(i,1)[0];CUR=-1;sv();draw(1);toast(`Предмет «${s.n}» удалён`,()=>{U.subjects.splice(i,0,s);sv();draw()})}
+const SUG=["Математика","Русский язык","Литература","Английский язык","Физика","Химия","Биология","География","История","Обществоведение","Информатика","Физкультура","Белорусский язык","Белорусская литература","Алгебра","Геометрия"];
+function addS(){const have=U.subjects.map(s=>s.n.toLowerCase()),av=SUG.filter(x=>!have.includes(x.toLowerCase()));
+ $("sp").innerHTML=`<h3>Добавить предмет</h3>${av.length?`<div class="mut" style="font-size:13px">Нажми на предмет, он добавится сразу</div><div class="pills">${av.map(x=>`<button class="pl" style="--c:var(--ac);padding:0 16px" onclick="sugS(${SUG.indexOf(x)})">${x}</button>`).join("")}</div>`:""}<div class="row"><input id="nsn" placeholder="Другой предмет" onkeydown="if(event.key==='Enter')saveS()"><button class="btn" style="flex:0 0 auto" onclick="saveS()">＋</button></div><button class="btn g" style="width:100%;margin-top:10px" onclick="closeS()">Готово</button>`;$("sheet").classList.add("on")}
+function sugS(i){U.subjects.push({n:SUG[i],m:[],g:9});sv();addS()}
+function saveS(){const v=$("nsn").value.trim();if(!v)return;U.subjects.push({n:v,m:[],g:9});sv();addS()}
 function closeS(){$("sheet").classList.remove("on");draw()}
 /* calculator */
 function vCalc(){const s=U.subjects[CC.sj],base=s?s.m.map(m=>m.v):[],all=base.concat(CC.ex),a=all.length?all.reduce((x,y)=>x+y,0)/all.length:null,p=pr(a);
- return `<div class="hd"><h2>Калькулятор</h2></div><div class="pad"><select onchange="CC={sj:+this.value,ex:[]};draw()"><option value="-1">Без предмета, с нуля</option>${U.subjects.map((x,i)=>`<option value="${i}"${i===CC.sj?" selected":""}>${esc(x.n)}</option>`).join("")}</select>
+ return `<div class="hd"><h2>Калькулятор</h2></div><div class="pad"><select onchange="CC={sj:+this.value,ex:[]};draw()"><option value="-1">Без предмета (что если)</option>${U.subjects.map((x,i)=>`<option value="${i}"${i===CC.sj?" selected":""}>${esc(x.n)}</option>`).join("")}</select>
  <div class="calc"><div><div class="sq">${f2(a)}</div><small>СР. БАЛЛ</small></div><span class="ar">→</span><div style="text-align:center">${ring(p,96)}<small>ПРОГНОЗ</small></div></div>
- <div class="chips">${base.map(v=>`<div class="chip" style="--c:${col(v)}">${v}</div>`).join("")}${CC.ex.map(v=>`<div class="chip new" style="--c:${col(v)}">${v}</div>`).join("")}${all.length?"":`<span class="mut">Нажимай цифры: посмотри, как изменится прогноз</span>`}</div>
- <div class="keys">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button onclick="CC.ex.push(${n});draw()">${n}</button>`).join("")}<button onclick="CC.ex.pop();draw()">⌫</button><button class="sv" onclick="saveCC()">В предмет</button></div>${CC.msg?`<div class="hint">${CC.msg}</div>`:""}</div>`}
-function saveCC(){if(CC.sj<0){CC.msg="Выбери предмет вверху, чтобы сохранить отметки.";draw();return}if(!CC.ex.length)return;CC.ex.forEach(v=>U.subjects[CC.sj].m.push({v,d:Date.now()}));CC.ex=[];CC.msg="";sv();draw()}
+ <div class="chips">${base.map(v=>`<div class="chip" style="--c:${col(v)}">${v}</div>`).join("")}${CC.ex.map(v=>`<div class="chip new" style="--c:${col(v)}">${v}</div>`).join("")}${all.length?"":`<span class="mut">Нажимай цифры</span>`}</div>
+ <div class="keys">${[10,9,8,7,6,5,4,3,2,1].map(n=>`<button onclick="kp(${n})">${n}</button>`).join("")}<button onclick="kb()">⌫</button>${s?"<span></span>":`<button class="sv" onclick="CC.ex=[];draw()">Сброс</button>`}</div><div class="hint">${s?`Отметки сохраняются в «${esc(s.n)}» сразу. ⌫ удаляет последнюю.`:"Режим «что если»: ничего не сохраняется. Выбери предмет, чтобы ставить отметки сразу."}</div></div>`}
+function kp(n){const s=U.subjects[CC.sj];if(s){s.m.push({v:n,d:Date.now()});sv()}else CC.ex.push(n);draw()}
+function kb(){const s=U.subjects[CC.sj];if(s){s.m.pop();sv()}else CC.ex.pop();draw()}
 /* calendar */
 function vCal(){const now=new Date();if(!CAL.y){CAL.y=now.getFullYear();CAL.m=now.getMonth();CAL.sel=today()}
  const dim=new Date(CAL.y,CAL.m+1,0).getDate(),off=(new Date(CAL.y,CAL.m,1).getDay()+6)%7,bd={},ed={};
@@ -278,7 +357,7 @@ function vCal(){const now=new Date();if(!CAL.y){CAL.y=now.getFullYear();CAL.m=no
  for(let d=1;d<=dim;d++){const k=`${CAL.y}-${pad(CAL.m+1)}-${pad(d)}`;h+=`<div class="cd${k===CAL.sel?" sel":""}${k===today()?" td":""}" onclick="CAL.sel='${k}';draw()"><span class="nn">${d}</span><div class="dots">${(bd[k]||[]).slice(0,4).map(x=>`<i style="--c:${col(x.v)}"></i>`).join("")}${ed[k]?`<i class="ev"></i>`:""}</div></div>`}
  const ms=bd[CAL.sel]||[],es=ed[CAL.sel]||[];
  h+=`</div><div class="sec">${nice(CAL.sel)}</div><div class="card">${ms.length?ms.map(x=>`<div class="ev">${ring(x.v,40)}<div class="et"><b>${esc(x.n)}</b></div></div>`).join(""):`<div class="mut" style="padding:6px 0">Отметок в этот день нет.</div>`}${es.map(e=>evRow(e,1)).join("")}<div class="row"><button class="btn g" onclick="evForm()">＋ Событие</button><button class="btn g" onclick="calMkForm()">＋ Отметка</button></div></div></div>`;return h}
-function mv(d){CAL.m+=d;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}draw()}
+function mv(d){CAL.m+=d;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}VD=d>0?"r":"l";draw(1)}
 function evForm(id){const e=id?U.ev.find(x=>x.id===id):null,d=e?e.date:(CAL.sel||today());
  $("sp").innerHTML=`<h3>${e?"Изменить событие":"Новое событие"}</h3><input id="et" placeholder="Название, например: контрольная по математике" value="${e?esc(e.title).replace(/"/g,"&quot;"):""}"><select id="ety">${Object.keys(EI).map(k=>`<option${e&&e.type===k?" selected":""}>${k}</option>`).join("")}</select><input type="date" id="ed" value="${d}"><input type="time" id="etm" value="${e?e.time||"":""}"><select id="es"><option value="">Без предмета</option>${U.subjects.map(x=>`<option${e&&e.subj===x.n?" selected":""}>${esc(x.n)}</option>`).join("")}</select><textarea id="en" rows="2" placeholder="Комментарий (необязательно)">${e?esc(e.note||""):""}</textarea><label class="set" style="border:0"><span>🔔 Напомнить в день события</span><input type="checkbox" id="er"${!e||e.remind?" checked":""}></label><div class="row"><button class="btn g" onclick="closeS()">Отмена</button><button class="btn" onclick="saveEv(${id||0})">Сохранить</button></div>${e?`<button class="btn g" style="width:100%;margin-top:8px;color:#ff6b6b" onclick="delEv(${id})">Удалить событие</button>`:""}`;$("sheet").classList.add("on")}
 function saveEv(id){const t=$("et").value.trim();if(!t){$("et").focus();return}const e={id:id||Date.now(),title:t,type:$("ety").value,date:$("ed").value||today(),time:$("etm").value,subj:$("es").value,note:$("en").value.trim(),remind:$("er").checked};const i=U.ev.findIndex(x=>x.id===id);if(i>=0)U.ev[i]=e;else U.ev.push(e);CAL.sel=e.date;CAL.y=+e.date.slice(0,4);CAL.m=+e.date.slice(5,7)-1;sv();closeS();checkNotify()}
@@ -296,18 +375,14 @@ function vStat(){const all=[];U.subjects.forEach(s=>s.m.forEach(m=>all.push(m)))
  all.sort((a,b)=>a.d-b.d);let r=0;const run=all.map((m,i)=>(r+=m.v)/(i+1)),foc=U.subjects.filter(s=>s.m.length).map(s=>({s,gap:needAvg(s.g)-avg(s.m)})).sort((a,b)=>b.gap-a.gap).slice(0,4);
  h+=`<div class="sec">Динамика среднего балла</div><div class="card"><small>Сейчас ${f2(run[run.length-1])} по ${all.length} отметкам</small>${dyn(run)}</div><div class="sec">Распределение оценок</div><div class="card">${dist(all.map(m=>m.v))}</div><div class="sec">Фокус: что подтянуть</div><div class="card">${foc.map(x=>`<div class="set"><div><b>${esc(x.s.n)}</b><br><small>${need(x.s)}</small></div>${ring(x.s.g,44)}</div>`).join("")}</div></div>`;return h}
 /* profile */
-function vMe(){const dg=U.diary&&U.diary.on;
- return `<div class="hd"><h2>Профиль</h2></div><div class="pad"><div class="card"><h3 style="margin:0">${esc(U.name)}</h3><small>${esc(U.mail)}</small></div>
+function vMe(){return `<div class="hd"><h2>Профиль</h2></div><div class="pad"><div class="card"><h3 style="margin:0">${esc(U.name)}</h3><small>${esc(U.mail)}</small></div>
  <div class="card"><div class="set"><span>Порог округления</span><select onchange="U.thr=+this.value;sv();draw()">${[.5,.6,.7,.8,.9].map(v=>`<option value="${v}"${U.thr===v?" selected":""}>${String(v).replace(".",",")}</option>`).join("")}</select></div><small>Среднее от порога и выше округляется вверх.</small><div class="set"><span>Тема</span><select onchange="theme(this.value)"><option value="dark">Тёмная</option><option value="light">Светлая</option></select></div></div>
- <div class="sec">Электронный дневник</div>${dg?`<div class="card"><div class="gl" style="justify-content:flex-start;gap:12px">${esLogo(44)}<div><b>e-school</b><br><small>Подключено (демо) · ${new Date(U.diary.t).toLocaleDateString("ru-RU")}</small></div></div><div class="row"><button class="btn" onclick="U.diary.t=Date.now();sv();draw()">Синхронизировать</button><button class="btn g" onclick="U.diary=null;DP=null;sv();draw()">Отключить</button></div><div class="hint">Beta: импортированы демо-отметки. Реальная синхронизация появится после подключения сервера.</div></div>`
- :`<div class="card sj" onclick="DP='es';draw()" style="${DP==="es"?"outline:2px solid var(--ac)":""}"><div class="gl" style="justify-content:flex-start;gap:12px">${esLogo(44)}<div><b>e-school</b><br><small>Доступно в beta</small></div></div><span class="mut">›</span></div><div class="card" style="opacity:.55"><div class="gl" style="justify-content:flex-start;gap:12px"><div style="width:44px;height:44px;border-radius:12px;background:var(--card2);display:grid;place-items:center">🔜</div><div><b>Другой дневник</b><br><small>Скоро</small></div></div></div>${DP==="es"?`<div class="card"><h3 style="margin:0 0 6px">Вход в e-school</h3><input placeholder="Логин"><input type="password" placeholder="Пароль"><button class="btn" style="width:100%;margin-top:8px" onclick="U.diary={on:1,t:Date.now()};demo()">Подключить</button><small>Демо: данные никуда не отправляются.</small></div>`:""}`}
- <div class="row" style="margin-top:16px"><button class="btn g" onclick="demo()">Пример данных</button><button class="btn g" onclick="U.subjects.forEach(s=>s.m=[]);sv();draw()">Стереть отметки</button></div><div class="row"><button class="btn" onclick="out()">Выйти</button></div></div>`}
+ <div class="sec">Электронный дневник</div><div class="card"><div class="gl" style="justify-content:flex-start;gap:12px">${esLogo(44)}<div><b>e-school</b><br><small>Подключение в разработке</small></div></div><div class="hint">Автоматический импорт отметок скоро появится. Встань в список ожидания, и мы сообщим, когда он заработает.</div><div class="row"><button class="btn${U.dw?" g":""}" onclick="U.dw=U.dw?0:1;sv();draw()">${U.dw?"Ты в списке ожидания ✓":"Сообщить, когда будет готово"}</button></div></div>
+ <div class="row" style="margin-top:16px"><button class="btn g" onclick="eraseForm()">Стереть отметки</button><button class="btn" onclick="out()">Выйти</button></div></div>`}
+function eraseForm(){$("sp").innerHTML=`<h3>Стереть все отметки?</h3><p class="mut">Предметы и события останутся, а отметки будут удалены без возможности восстановления.</p><div class="row"><button class="btn g" onclick="closeS()">Отмена</button><button class="btn" style="background:#ef4444" onclick="U.subjects.forEach(s=>s.m=[]);sv();closeS()">Стереть</button></div>`;$("sheet").classList.add("on")}
 function esLogo(s){return `<svg width="${s}" height="${s}" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#12a58a"/><path d="M24 11 7 19l17 8 17-8z" fill="#fff"/><path d="M14 25v7c0 3 20 3 20 0v-7l-10 5z" fill="#fff" opacity=".85"/></svg>`}
 function theme(v){document.documentElement.setAttribute("data-theme",v)}
-function demo(){if(!U.dm){U.dm=1;const day=864e5,now=Date.now(),D=[["Математика",[8,9,8,10],9],["История",[9,10,9],10],["Английский язык",[4,8,10,9,7],9],["Физика",[9,10,10],10],["Биология",[10,9,10],9]];
- D.forEach((x,k)=>{let s=U.subjects.find(q=>q.n===x[0]);if(!s){s={n:x[0],m:[],g:x[2]};U.subjects.push(s)}x[1].forEach((v,i)=>s.m.push({v,d:now-day*(22-i*4-k)}))});
- [[1,"Контрольная по математике","Контрольная","Математика"],[4,"Контрольная по физике","Контрольная","Физика"],[9,"Сдать реферат по истории","Напоминание","История"]].forEach((e,i)=>U.ev.push({id:now+i,title:e[1],type:e[2],date:dstr(now+day*e[0]),time:"",subj:e[3],remind:true}))}
- sv();T="subj";CUR=-1;draw();window.scrollTo(0,0)}
+(()=>{const f=document.querySelectorAll(".feat .f");if(!("IntersectionObserver" in window)){f.forEach(e=>e.classList.add("in"));return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});f.forEach((e,i)=>{e.style.transitionDelay=i*120+"ms";io.observe(e)})})();
 ld();tab("reg");
 (async()=>{if(sb){try{const r=await sb.auth.getSession();if(r.data&&r.data.session){$("lbIn").textContent="Открыть";await enterCloud(r.data.session.user);return}}catch(e){console.warn(e)}}
  if(DB.cur&&DB.users.some(u=>u.mail===DB.cur)){$("lbIn").textContent="Открыть";enter()}})();
