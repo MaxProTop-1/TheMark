@@ -79,6 +79,9 @@ input[type=checkbox]{width:20px;height:20px;margin:0}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:9}.sheet.on{display:flex}
 .sp{background:var(--bg);border:1px solid var(--line);width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow-y:auto}.sp h3{margin:0 0 8px}
 .row{display:flex;gap:8px;margin-top:12px}.row>*{flex:1}
+/* Weekly lesson schedule */
+.weeknav{display:flex;gap:7px;overflow:auto;padding:2px 0 10px;scrollbar-width:none}.weeknav button{flex:1;min-width:42px;padding:10px 6px;border-radius:15px;background:var(--card2);color:var(--mut);font-size:12px}.weeknav button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-weight:800}.lesson{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.lesson:last-child{border:0}.lesson-time{font-size:13px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}.lesson-title{font-weight:700}.lesson-meta{font-size:12px;color:var(--mut);margin-top:3px}.lesson-actions{display:flex;gap:4px}.lesson-actions button{width:30px;height:30px;border-radius:10px;background:var(--card2);color:var(--mut)}.schedule-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.schedule-day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;min-height:110px}.schedule-day h4{margin:0 0 8px;color:var(--ac)}.schedule-mini{font-size:12px;padding:7px 8px;border-radius:9px;background:var(--card2);margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schedule-mini small{display:block;font-size:10px}.schedule-source{display:flex;align-items:center;gap:12px;flex-wrap:wrap}@media(max-width:680px){.schedule-days{grid-template-columns:1fr}.schedule-day{min-height:0}.lesson{grid-template-columns:54px 1fr auto}}
+
 
 #wipe{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none;display:none}
 .sync{text-align:center;color:var(--mut);font-size:11px;padding:8px 16px}
@@ -129,11 +132,11 @@ textarea{width:100%;background:var(--card2);border:1px solid transparent;border-
 @keyframes gl{from{box-shadow:0 0 0 0 var(--c)}to{box-shadow:0 0 0 20px transparent}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pls 2.6s ease-out infinite}
 @keyframes pls{from{transform:scale(.8);opacity:.9}to{transform:scale(3.2);opacity:0}}
-.card.sj{transition:transform .6s cubic-bezier(.22,1,.36,1)}.card.sj:active{transform:scale(.97)}
-.pl,.keys button,.btn,.qa,.ib{transition:transform .35s cubic-bezier(.22,1,.36,1),background .4s,color .4s}
+.card.sj{transition:transform .16s ease}.card.sj:active{transform:scale(.97)}
+.pl,.keys button,.btn,.qa,.ib{transition:transform .14s ease,background .16s ease,color .16s ease}
 .pl:active,.keys button:active,.qa:active,.ib:active{transform:scale(.9)}
 .tb button{position:relative;z-index:1;transition:color .6s}
-.ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:22px;background:var(--card2);z-index:0;transition:transform .8s cubic-bezier(.22,1,.36,1),width .8s cubic-bezier(.22,1,.36,1)}
+.ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:22px;background:var(--card2);z-index:0;transition:transform .18s ease,width .18s ease}
 .tb button.on .ic{animation:bob 1s cubic-bezier(.2,1.5,.4,1)}
 @keyframes bob{0%{transform:translateY(7px) scale(.7)}60%{transform:translateY(-3px) scale(1.12)}100%{transform:none}}
 .sheet.on{animation:fi .5s ease both}
@@ -169,6 +172,65 @@ textarea{width:100%;background:var(--card2);border:1px solid transparent;border-
 .pills.g .pl{min-width:44px;height:42px;font-size:16px}
 @media(max-width:350px){.st{gap:2px}.st .n{font-size:22px}.st .pg{min-width:0}.st .ring{width:52px!important;height:52px!important;font-size:15px!important}.gl{flex-wrap:wrap;gap:12px;justify-content:center}.hd h2{font-size:28px}.big{font-size:30px}.cal7{gap:2px}.cd{font-size:12px}.card{padding:14px}.pad{padding:0 10px}}
 .pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;color:var(--mut);display:grid;place-items:center;border-radius:50%;transition:color .3s}.eye.on{color:var(--ac)}.eye svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Desktop layout: keep the compact phone layout on small screens, expand on computers. */
+@media (min-width: 760px){
+  #app{max-width:1120px;padding:0 28px 112px}
+  .top{padding:16px 30px}
+  #view{max-width:100%;margin:0 auto}
+  #view .hd{padding:26px 8px 8px}
+  #view .pad{padding:0 8px}
+  #view .sec{margin-top:28px}
+  #view .card{border-radius:24px}
+  #view .feat,.feat{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #view .cal7{gap:8px}
+  #view .cd{aspect-ratio:1.15;min-height:72px}
+  #app .tb{width:min(760px,calc(100% - 48px));max-width:760px;bottom:18px;padding:8px 12px}
+  #app .tb button{font-size:12px;padding:10px 4px;gap:5px}
+  #app .tb .ic{width:24px;height:24px}
+  #view .keys{max-width:620px;margin:0 auto}
+  #view .calc{gap:28px}
+  #view .marks{gap:14px}
+  #view .pills{gap:10px}
+  #toast{bottom:104px}
+}
+@media (min-width: 1100px){
+  #app{max-width:1240px;padding-left:40px;padding-right:40px}
+  /* Do not split every view into arbitrary columns: it breaks calculator,
+     calendar and profile layouts. Each section keeps its own composition. */
+  #view .pad{display:block;min-width:0}
+  #view .pad>.card,#view .pad>.empty{min-width:0}
+  #view .cal7{width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  #view .cd{min-width:0;aspect-ratio:1.35;min-height:84px}
+  #view .calc{justify-content:center;max-width:760px;margin:26px auto}
+  #view .keys{max-width:520px;margin:18px auto}
+  #view .chips{max-width:760px;margin:12px auto 18px}
+  #view .pad>select{max-width:760px;display:block;margin:10px auto}
+  #view .pad>.hint{max-width:760px;margin:16px auto}
+  #view .pad>.card{max-width:100%}
+  #view .tb{width:min(860px,calc(100% - 48px))}
+}
+
+@media (min-width:760px){
+  #view .hd{max-width:100%;}
+  #view .pad{min-width:0;}
+  #view .cal7 .wd{font-size:13px;padding:8px 0;}
+  #view .cd{padding:9px 5px;border-radius:16px;}
+  #view .card:last-child{margin-bottom:26px;}
+}
+/* date/time fields must never push the form wider than the screen */
+.row>*{min-width:0}
+input[type=date],input[type=time]{display:block;min-width:0;max-width:100%;min-height:50px;-webkit-appearance:none;appearance:none;text-align:left}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+/* sorting */
+.sortrow{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 10px;font-size:13px;gap:10px}
+.sortb{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:600;font-size:13px;min-width:0;max-width:72%;transition:transform .16s ease,background .2s}
+.sortb svg{width:16px;height:16px;stroke:var(--ac);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sortb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sortb:active{transform:scale(.96)}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--card);border:1.5px solid transparent;border-radius:16px;padding:14px 16px;font-weight:600;transition:border-color .2s,background .2s,transform .16s ease}
+.opt:active{transform:scale(.98)}.opt i{font-style:normal;color:var(--ac);opacity:0;transform:scale(.5);transition:opacity .25s,transform .25s}
+.opt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--card))}.opt.on i{opacity:1;transform:none}
 </style>
 <script>try{var t=localStorage.getItem("themark_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0/dist/umd/supabase.js"></script>
@@ -209,6 +271,7 @@ textarea{width:100%;background:var(--card2);border:1px solid transparent;border-
 <button data-t="subj" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>Предметы</button>
 <button data-t="calc"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>Калькулятор</button>
 <button data-t="cal"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Календарь</button>
+<button data-t="sch"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 17h3M15 13h2"/></svg>Расписание</button>
 <button data-t="ev"><svg class="ic" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg>События</button>
 <button data-t="stat"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 4-6"/></svg>Аналитика</button>
 <button data-t="me"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Профиль</button>
@@ -234,10 +297,10 @@ function ld(){let r=null;try{r=localStorage.getItem(KEY)}catch(e){}
  if(!r&&String(window.name).startsWith("TM:"))r=window.name.slice(3);
  if(r){try{DB=JSON.parse(r)}catch(e){}}
  DB.users.forEach(mig)}
-function mig(u){u.ev=u.ev||[];u.thr=u.thr||.5;u.subjects.forEach(s=>{if(s.g==null)s.g=Math.min(10,Math.round(s.t||9));s.m.forEach(m=>{if(!m.d)m.d=Date.now()})})}
+function mig(u){u.ev=u.ev||[];u.schedule=Array.isArray(u.schedule)?u.schedule:[];u.thr=u.thr||.5;u.subjects.forEach(s=>{if(s.g==null)s.g=Math.min(10,Math.round(s.t||9));s.m.forEach(m=>{if(!m.d)m.d=Date.now()})})}
 function sv(){const j=JSON.stringify(DB);try{localStorage.setItem(KEY,j)}catch(e){}try{window.name="TM:"+j}catch(e){}if(U&&U.cloud&&cloudOk&&sb)cloudSave()}
 function setSync(t){SYNC=t;const el=$("sync");if(el&&U&&U.cloud)el.textContent=t}
-function cloudSave(){const uid=U.uid,payload={subjects:U.subjects,ev:U.ev,thr:U.thr,diary:U.diary||null,dm:U.dm||0,dw:U.dw||0};setSync("Сохраняем…");
+function cloudSave(){const uid=U.uid,payload={subjects:U.subjects,ev:U.ev,thr:U.thr,schedule:U.schedule||[],diary:U.diary||null,dm:U.dm||0,dw:U.dw||0};setSync("Сохраняем…");
  SQ=SQ.then(async()=>{const r=await sb.from("themark_data").upsert({user_id:uid,data:payload,updated_at:new Date().toISOString()},{onConflict:"user_id"});setSync(r.error?"Не удалось сохранить: "+r.error.message:"Сохранено в аккаунте")}).catch(x=>setSync("Нет связи с сервером, изменения не сохранены"))}
 function wpath(b,up){let d=up?"M0,0":"M0,100";for(let i=0;i<=20;i++){const y=b+7*Math.sin(i/20*9.42+b/12);d+=` L${i*5},${y.toFixed(1)}`}return d+(up?" L100,0Z":" L100,100Z")}
 function wipe(cb){if(WB||matchMedia("(prefers-reduced-motion: reduce)").matches){cb();return}WB=true;const sv_=$("wipe"),p=$("wp");sv_.style.display="block";const D=650,E=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -260,7 +323,7 @@ async function submitAuth(){$("aErr").style.color="";const n=$("aName").value.tr
    if(mode==="reg"&&!r.data.session){e.style.color="var(--ac)";e.textContent="Мы отправили письмо на "+m+". Нажми на ссылку в нём, и ты сразу попадёшь в приложение.";return}
    await enterCloud(r.data.user)}
   else{const h=await sha(p);let u=DB.users.find(x=>x.mail===m);
-   if(mode==="reg"){if(u){e.textContent="Такой e-mail уже зарегистрирован";return}u={name:n,mail:m,h,subjects:[],ev:[],thr:.5};DB.users.push(u)}
+   if(mode==="reg"){if(u){e.textContent="Такой e-mail уже зарегистрирован";return}u={name:n,mail:m,h,subjects:[],ev:[],schedule:[],thr:.5};DB.users.push(u)}
    else if(!u||u.h!==h){e.textContent="Неверный e-mail или пароль";return}
    DB.cur=m;sv();enter()}
  }catch(x){e.textContent=authErr(x.message)}finally{b.disabled=false}}
@@ -279,7 +342,7 @@ function conv(st){const T2={test:"Контрольная",homework:"Другое
 async function enterCloud(au){let st={},err=null;
  try{const r=await sb.from("themark_data").select("data").eq("user_id",au.id).maybeSingle();if(r.error)err=r.error.message;else st=conv((r.data&&r.data.data)||{})}catch(x){err=x.message}
  const meta=au.user_metadata||{};
- U={cloud:1,uid:au.id,name:meta.full_name||meta.name||au.email,mail:au.email,subjects:Array.isArray(st.subjects)?st.subjects:[],ev:Array.isArray(st.ev)?st.ev:[],thr:st.thr||.5,diary:st.diary||null,dm:st.dm||0,dw:st.dw||0};
+ U={cloud:1,uid:au.id,name:meta.full_name||meta.name||au.email,mail:au.email,subjects:Array.isArray(st.subjects)?st.subjects:[],ev:Array.isArray(st.ev)?st.ev:[],schedule:Array.isArray(st.schedule)?st.schedule:[],thr:st.thr||.5,diary:st.diary||null,dm:st.dm||0,dw:st.dw||0};
  mig(U);cloudOk=!err;SYNC=err?"Не удалось загрузить данные: "+err+". Работаем офлайн, в аккаунт не сохраняется.":"Сохранено в аккаунте";
  T="subj";CUR=-1;go("app");draw(1);checkNotify();if(!err&&!(st.subjects))sv();if(RECOV){RECOV=0;setTimeout(()=>pwForm("Придумай новый пароль"),2200)}if(CONF){CONF=false;setTimeout(()=>toast("Почта подтверждена. Добро пожаловать!"),2600)}}
 async function out(){const w=U;U=null;if(w&&w.cloud&&sb){try{await sb.auth.signOut()}catch(e){}}DB.cur=null;sv();go("lobby");$("lbIn").textContent="Войти"}
@@ -303,28 +366,44 @@ function dyn(v,nl){if(v.length<2)return `<div class="mut" style="padding:14px 0"
  return `<svg viewBox="0 0 340 162" style="width:100%"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#19c3a1" stop-opacity=".35"/><stop offset="1" stop-color="#19c3a1" stop-opacity="0"/></linearGradient><linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#7c6cff"/><stop offset="1" stop-color="#19c3a1"/></linearGradient></defs>${[1,3,5,7,9,10].map(t=>`<text x="0" y="${y(t)+4}" fill="#8b8b9a" font-size="11">${t}</text>`).join("")}${nl?`<line x1="${X0}" x2="${X1}" y1="${y(nl)}" y2="${y(nl)}" stroke="#8b8b9a" stroke-dasharray="4 4"/>`:""}<path class="fill" d="${d} L${X1},${Y1} L${X0},${Y1}Z" fill="url(#gf)"/><path class="ln" pathLength="1" d="${d}" fill="none" stroke="url(#gs)" stroke-width="3.5" stroke-linecap="round"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" style="fill:var(--bg)" stroke="#19c3a1" stroke-width="2"/>`).join("")}<circle class="pulse" cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}" r="5" fill="none" stroke="#19c3a1" stroke-width="1.5"/></svg>`}
 function dist(v){const c=Array(11).fill(0);v.forEach(t=>c[t]++);const mx=Math.max(1,...c);return `<div class="bars">${[1,2,3,4,5,6,7,8,9,10].map(i=>`<div style="--c:${col(i)}">${c[i]?`<b>${c[i]}</b>`:""}<i style="height:${c[i]?8+c[i]/mx*80:4}px;${c[i]?"":"opacity:.25"}"></i>${i}</div>`).join("")}</div>`}
 /* draw */
-let VD="r",FRESH=0;const ORD=["subj","calc","cal","ev","stat","me"];
-function render(a){let h;if(T==="subj")h=CUR>=0&&U.subjects[CUR]?vPage():vSubj();else h={calc:vCalc,cal:vCal,ev:vEvents,stat:vStat,me:vMe}[T]();FRESH=0;const v=$("view");v.className="";v.innerHTML=h;if(a){void v.offsetWidth;v.className="vin";window.scrollTo(0,0);cu()}
+let VD="r",FRESH=0;const ORD=["subj","calc","cal","sch","ev","stat","me"];
+function render(a){let h;if(T==="subj")h=CUR>=0&&U.subjects[CUR]?vPage():vSubj();else h={calc:vCalc,cal:vCal,sch:vSchedule,ev:vEvents,stat:vStat,me:vMe}[T]();FRESH=0;const v=$("view");v.className="";v.innerHTML=h;if(a){void v.offsetWidth;v.className="vin";window.scrollTo(0,0);cu()}
  $("sync").textContent=U.cloud?SYNC:"Офлайн-режим: данные хранятся только на этом устройстве";$("av").textContent=(U.name||"?").trim().charAt(0).toUpperCase()||"?";document.querySelectorAll("#tb button").forEach(b=>b.classList.toggle("on",b.dataset.t===T));moveInd();syncHist()}
-function draw(a){if(a&&$("app").classList.contains("on")&&document.startViewTransition&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.dataset.vd=VD;try{document.startViewTransition(()=>render(a));return}catch(e){}}render(a)}
+function draw(a){render(0)}
 let HP=0;
 function syncHist(){try{const on=T==="subj"&&CUR>=0;if(on&&!HP){history.pushState({tm:1},"");HP=1}else if(!on&&HP){HP=0;history.back()}}catch(e){}}
 addEventListener("popstate",()=>{if(HP){HP=0;if(T==="subj"&&CUR>=0){VD="l";CUR=-1;draw(1)}}});
 function moveInd(){const b=document.querySelector("#tb button.on"),i=$("ind");if(!b||!i||!b.offsetWidth)return;i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}
-function cu(){if(!$("app").classList.contains("on")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("#view .ring .rt[data-n]").forEach(e=>{const n=+e.dataset.n,d=+e.dataset.d,t0=performance.now(),fin=d?n.toFixed(2).replace(".",","):String(n);(function f(now){const t=Math.min(1,(now-t0)/1500),x=n*(1-Math.pow(1-t,3));e.textContent=t<1?(d?x.toFixed(2).replace(".",","):String(Math.round(x))):fin;if(t<1)requestAnimationFrame(f)})(t0)})}
+function cu(){if(!$("app").classList.contains("on")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.querySelectorAll("#view .ring .rt[data-n]").forEach(e=>{const n=+e.dataset.n,d=+e.dataset.d,t0=performance.now(),fin=d?n.toFixed(2).replace(".",","):String(n);(function f(now){const t=Math.min(1,(now-t0)/220),x=n*(1-Math.pow(1-t,3));e.textContent=t<1?(d?x.toFixed(2).replace(".",","):String(Math.round(x))):fin;if(t<1)requestAnimationFrame(f)})(t0)})}
 addEventListener("resize",moveInd);
 document.querySelectorAll("#tb button").forEach(b=>b.onclick=()=>{const ni=ORD.indexOf(b.dataset.t),oi=ORD.indexOf(T);if(ni===oi&&(T!=="subj"||CUR<0))return;VD=ni>=oi?"r":"l";T=b.dataset.t;if(T==="subj")CUR=-1;draw(1)});
 function stats(){const p=[],g=[];U.subjects.forEach(s=>{const v=pr(avg(s.m));if(v!==null)p.push(v);g.push(s.g)});const o=x=>x.length?x.reduce((a,b)=>a+b,0)/x.length:null;return{n:U.subjects.length,p,g,po:o(p),go:o(g)}}
 const upc=()=>{const t=today();return U.ev.filter(e=>e.date>=t).sort((a,b)=>(a.date+(a.time||""))<(b.date+(b.time||""))?-1:1)};
 const when=d=>d===today()?"Сегодня":d===dstr(Date.now()+864e5)?"Завтра":nice(d);
-const EI={"Контрольная":"📝","Экзамен":"🎓","Домашнее задание":"📚","Напоминание":"🔔","Другое":"📌"};
+const EI={"Контрольная":"📝","Самостоятельная":"✏️","Проверочная":"🧾","Экзамен":"🎓","Зачёт":"✅","Домашнее задание":"📚","Лабораторная":"🧪","Олимпиада":"🏆","Напоминание":"🔔","Другое":"📌"};
 function evRow(e,edit){const soon=e.date>=today()&&e.date<=dstr(Date.now()+864e5);return `<div class="ev${soon?" soon":""}${e.date<today()?" past":""}"><span class="ei">${EI[e.type]||"📌"}</span><div class="et"><b>${esc(e.title)}</b><br><small>${e.type} · ${when(e.date)}${e.time?" · "+e.time:""}${e.subj?" · "+esc(e.subj):""}${e.remind?" · 🔔":""}</small>${e.note?`<br><small>${esc(e.note)}</small>`:""}</div>${edit?`<button class="btn g" style="padding:8px 12px;font-size:13px" onclick="evForm(${e.id})">Изменить</button><button class="ib" style="width:34px;height:34px;font-size:14px;color:var(--mut)" onclick="evDel(${e.id})">✕</button>`:""}</div>`}
+const SORT=(()=>{try{return JSON.parse(localStorage.getItem("tm_sort"))||{}}catch(e){return{}}})();
+const SORTS={
+ subj:[["manual","Как добавлено"],["name","По названию (А–Я)"],["avgd","Средний балл: от высокого"],["avga","Средний балл: от низкого"],["count","Больше отметок сверху"],["gap","Дальше всего от цели"],["recent","Недавно обновлённые"]],
+ ev:[["date","По дате (ближайшие сверху)"],["type","По типу"],["name","По названию (А–Я)"],["subj","По предмету"],["added","Недавно добавленные"]],
+ mk:[["manual","В порядке добавления"],["dnew","Сначала новые"],["dold","Сначала старые"],["high","Сначала высокие"],["low","Сначала низкие"]]};
+const sortGet=k=>{const v=SORT[k];return SORTS[k].some(o=>o[0]===v)?v:SORTS[k][0][0]};
+const sortLbl=k=>SORTS[k].find(o=>o[0]===sortGet(k))[1];
+const byName=(a,b)=>String(a).localeCompare(String(b),"ru",{sensitivity:"base"});
+function sortBar(k){return `<div class="sortrow"><span class="mut">Сортировка</span><button class="sortb" onclick="sortSheet('${k}')"><svg viewBox="0 0 24 24"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg><span>${sortLbl(k)}</span></button></div>`}
+function sortSheet(k){const cur=sortGet(k);$("sp").innerHTML=`<div class="gl"><h3 style="margin:0">Сортировка</h3><button class="ib" onclick="closeS()">✕</button></div><div class="opts">${SORTS[k].map(o=>`<button class="opt${o[0]===cur?" on":""}" onclick="setSort('${k}','${o[0]}')"><span>${o[1]}</span><i>✓</i></button>`).join("")}</div>`;$("sheet").classList.add("on")}
+function setSort(k,v){SORT[k]=v;try{localStorage.setItem("tm_sort",JSON.stringify(SORT))}catch(e){}closeS()}
+function sortedSubj(){const arr=U.subjects.map((x,i)=>({x,i})),av=o=>avg(o.x.m),last=o=>o.x.m.reduce((a,b)=>Math.max(a,b.d||0),0),gap=o=>o.x.m.length?needAvg(o.x.g)-avg(o.x.m):-99;
+ const f={manual:()=>0,name:(a,b)=>byName(a.x.n,b.x.n),avgd:(a,b)=>(av(b)??-1)-(av(a)??-1),avga:(a,b)=>(av(a)??99)-(av(b)??99),count:(a,b)=>b.x.m.length-a.x.m.length||byName(a.x.n,b.x.n),gap:(a,b)=>gap(b)-gap(a),recent:(a,b)=>last(b)-last(a)}[sortGet("subj")];return arr.sort(f)}
+function sortedMarks(s){const arr=s.m.map((m,j)=>({m,j})),f={manual:()=>0,dnew:(a,b)=>(b.m.d||0)-(a.m.d||0),dold:(a,b)=>(a.m.d||0)-(b.m.d||0),high:(a,b)=>b.m.v-a.m.v||a.j-b.j,low:(a,b)=>a.m.v-b.m.v||a.j-b.j}[sortGet("mk")];return arr.sort(f)}
+function sortEv(list,past){const k=e=>(e.date||"")+(e.time||""),c=(a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0,m=sortGet("ev"),f={date:c,type:(a,b)=>byName(a.type,b.type)||c(a,b),name:(a,b)=>byName(a.title,b.title),subj:(a,b)=>(a.subj?0:1)-(b.subj?0:1)||byName(a.subj||"",b.subj||"")||c(a,b),added:(a,b)=>(b.id||0)-(a.id||0)}[m],r=list.slice().sort(f);return past&&m==="date"?r.reverse():r}
 function vSubj(){const s=stats(),a=SM==="p"?s.p:s.g,o=SM==="p"?s.po:s.go,u=upc().slice(0,3);
  let h=`<div class="hd"><h2>Предметы</h2><button class="ib" onclick="addS()">＋</button></div><div class="pad">`;
  if(u.length)h+=`<div class="sec">Ближайшие события</div><div class="card" style="padding:6px 18px">${u.map(e=>evRow(e)).join("")}</div>`;
  h+=`<div class="sec">Итог по ${SM==="p"?"прогнозам":"целям"} <small>· нажми, чтобы переключить</small></div><div class="card sum" onclick="SM=SM==='p'?'g':'p';draw()"><div class="nums"><div><b>${s.n}</b><small>ПРЕДМ.</small></div><div><b>${a.length}</b><small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЕЙ"}</small></div><div><b>${a.length?Math.min(...a):"–"}</b><small>ХУДШ.</small></div><div><b>${a.length?Math.max(...a):"–"}</b><small>ЛУЧШ.</small></div></div><div class="pg">${ring(o,66,f2(o))}<small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЬ"}</small></div></div>`;
  if(!U.subjects.length)h+=`<div class="empty">Пока пусто. Добавь предмет кнопкой ＋ и поставь отметки.<br><br><button class="btn" onclick="addS()">Добавить предмет</button></div>`;
- U.subjects.forEach((x,i)=>{const p=pr(avg(x.m)),ok=p!==null&&p>=x.g;
+ if(U.subjects.length>1)h+=sortBar("subj");
+ sortedSubj().forEach(({x,i})=>{const p=pr(avg(x.m)),ok=p!==null&&p>=x.g;
   h+=`<div class="card sj" onclick="VD='r';CUR=${i};ADT=today();draw(1)"><div><h3>${esc(x.n)}<span class="cnt">${x.m.length}</span><button class="qa" onclick="event.stopPropagation();qAdd(${i})">＋</button></h3><div class="seg">${x.m.map(m=>`<i style="background:${col(m.v)}"></i>`).join("")}</div></div><div class="pg"><div class="rw">${SM==="p"?ring(p):ring(x.g)+(x.m.length?`<b class="bd ${ok?"ok":"no"}">${ok?"✓":"✕"}</b>`:"")}</div><small>${SM==="p"?"ПРОГНОЗ":"ЦЕЛЬ"}</small></div></div>`});
  return h+"</div>"}
 function vPage(){const s=U.subjects[CUR],n=s.m.length,a=avg(s.m),p=pr(a),na=needAvg(s.g),vs=s.m.slice().sort((x,y)=>x.d-y.d),ok=p!==null&&p>=s.g,diff=a===null?null:a-na;
@@ -332,7 +411,7 @@ function vPage(){const s=U.subjects[CUR],n=s.m.length,a=avg(s.m),p=pr(a),na=need
  <div class="sec">Статистика оценок</div><div class="card st"><div class="n">${n}<small>ОЦЕНОК</small></div><div class="n">${n?Math.min(...s.m.map(m=>m.v)):"–"}<small>ХУДШ.</small></div><div class="n">${n?Math.max(...s.m.map(m=>m.v)):"–"}<small>ЛУЧШ.</small></div><div class="pg">${ring(a===null?null:Math.round(a),64,f2(a))}<small>СР. БАЛЛ</small></div><div class="pg">${ring(p,64)}<small>ИТОГ</small></div></div>
  <div class="sec">Цель и прогноз</div><div class="card"><div class="gl"><div style="text-align:center"><span class="bx">${f2(a)}</span><br><small>СР. БАЛЛ</small></div><span class="ar mut">→</span><div style="text-align:center"><div class="df ${diff!==null&&diff<0?"neg":"pos"}">${diff===null?"":(diff>=0?"+":"")+f2(diff)}</div><span class="bx">${f2(na)}</span><br><small>НУЖНО</small></div><div class="pg">${ring(p)}<small>ПРОГНОЗ</small></div><div class="pg"><div class="rw">${ring(s.g)}${n?`<b class="bd ${ok?"ok":"no"}">${ok?"✓":"✕"}</b>`:""}</div><small>ЦЕЛЬ</small></div></div>
  <div class="mut" style="margin-top:14px;font-size:13px">Выбери цель: любая итоговая отметка от 0 до 10</div><div class="pills g">${[0,1,2,3,4,5,6,7,8,9,10].map(g=>`<button class="pl${g===s.g?" on":""}" style="--c:${col(g)}" onclick="setG(${g})">${g}</button>`).join("")}</div><div class="hint">🎯 ${need(s)}</div></div>
- <div class="sec">Все оценки</div><div class="card">${n?`<div class="marks">${s.m.map((m,j)=>`<span class="${FRESH&&j===s.m.length-1?"fresh":""}" onpointerdown="lpS(${j})" onpointerup="lpE()" onpointerleave="lpE()" onpointercancel="lpE()" onclick="lpC(${j})" oncontextmenu="return false" style="cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">${ring(m.v,48)}</span>`).join("")}</div><div class="mut" style="font-size:12px;margin-top:10px">Нажми на отметку, чтобы удалить (можно вернуть). Удерживай, чтобы изменить дату или оценку.</div>`:`<div class="mut">Пока нет отметок.</div>`}</div>
+ <div class="sec">Все оценки</div><div class="card">${n?`${n>1?sortBar("mk"):""}<div class="marks">${sortedMarks(s).map(({m,j})=>`<span class="${FRESH&&j===s.m.length-1?"fresh":""}" onpointerdown="lpS(${j})" onpointerup="lpE()" onpointerleave="lpE()" onpointercancel="lpE()" onclick="lpC(${j})" oncontextmenu="return false" style="cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">${ring(m.v,48)}</span>`).join("")}</div><div class="mut" style="font-size:12px;margin-top:10px">Нажми на отметку, чтобы удалить (можно вернуть). Удерживай, чтобы изменить дату или оценку.</div>`:`<div class="mut">Пока нет отметок.</div>`}</div>
  <div class="sec">Добавить отметку</div><div class="card"><div class="pills">${[10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="pl" style="--c:${col(v)}" onclick="addMk(${v})">${v}</button>`).join("")}</div><div class="set" style="border:0;padding-bottom:0"><small>Дата отметки</small><input type="date" max="${today()}" value="${ADT}" onchange="ADT=this.value" style="width:auto;margin:0"></div></div>
  <div class="sec">Динамика оценок</div><div class="card">${dyn(vs.map(m=>m.v),na)}</div>
  <div class="sec">Распределение оценок</div><div class="card">${dist(s.m.map(m=>m.v))}</div>
@@ -346,12 +425,12 @@ function pickV(v){SH.v=v;rEdit()}
 function saveMk(){const m=U.subjects[CUR].m[SH.j];m.v=SH.v;m.d=pd(cl(SH.d||today()));sv();closeS()}
 function delMk(){U.subjects[CUR].m.splice(SH.j,1);sv();closeS()}
 let TT=0,LPT=0,LPF=false;
-function toast(msg,undo){const t=$("toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button id="tu">Вернуть</button>`:""}`;t.style.display="flex";if(undo)$("tu").onclick=()=>{undo();t.style.display="none";clearTimeout(TT)};clearTimeout(TT);TT=setTimeout(()=>t.style.display="none",5000)}
+function toast(msg,undo,duration=5000){const t=$("toast");t.innerHTML=`<span>${esc(msg)}</span>${undo?`<button id="tu">Вернуть</button>`:""}`;t.style.display="flex";if(undo)$("tu").onclick=()=>{undo();t.style.display="none";clearTimeout(TT)};clearTimeout(TT);TT=setTimeout(()=>t.style.display="none",duration)}
 function lpS(j){LPF=false;clearTimeout(LPT);LPT=setTimeout(()=>{LPF=true;editMk(j)},500)}
 function lpE(){clearTimeout(LPT)}
 function lpC(j){if(LPF){LPF=false;return}const s=U.subjects[CUR],m=s.m.splice(j,1)[0];sv();draw();toast(`Отметка ${m.v} удалена`,()=>{s.m.splice(j,0,m);sv();draw()})}
 function qAdd(i){const s=U.subjects[i];$("sp").innerHTML=`<h3>${esc(s.n)}</h3><div class="mut" style="font-size:13px">Нажми отметку, она добавится сразу</div><div class="pills">${[10,9,8,7,6,5,4,3,2,1].map(v=>`<button class="pl" style="--c:${col(v)}" onclick="qMk(${i},${v})">${v}</button>`).join("")}</div>`;$("sheet").classList.add("on")}
-function qMk(i,v){const s=U.subjects[i];s.m.push({v,d:Date.now()});sv();closeS();toast(`${v} добавлена в «${s.n}»`,()=>{s.m.pop();sv();draw()})}
+function qMk(i,v){const s=U.subjects[i];s.m.push({v,d:Date.now()});sv();closeS();toast(`${v} добавлена в «${s.n}»`,()=>{s.m.pop();sv();draw()},1000)}
 function evDel(id){const i=U.ev.findIndex(e=>e.id===id),e=U.ev.splice(i,1)[0];sv();draw();toast("Событие удалено",()=>{U.ev.splice(i,0,e);sv();draw()})}
 function delS(){const i=CUR,s=U.subjects.splice(i,1)[0];CUR=-1;sv();draw(1);toast(`Предмет «${s.n}» удалён`,()=>{U.subjects.splice(i,0,s);sv();draw()})}
 const SUG=["Математика","Русский язык","Литература","Английский язык","Физика","Химия","Биология","География","История","Обществоведение","Информатика","Физкультура","Белорусский язык","Белорусская литература","Алгебра","Геометрия"];
@@ -380,13 +459,63 @@ function vCal(){const now=new Date();if(!CAL.y){CAL.y=now.getFullYear();CAL.m=no
  const ms=bd[CAL.sel]||[],es=ed[CAL.sel]||[];
  h+=`</div><div class="sec">${nice(CAL.sel)}</div><div class="card">${ms.length?ms.map(x=>`<div class="ev">${ring(x.v,40)}<div class="et"><b>${esc(x.n)}</b></div></div>`).join(""):`<div class="mut" style="padding:6px 0">Отметок в этот день нет.</div>`}${es.map(e=>evRow(e,1)).join("")}<div class="row"><button class="btn g" onclick="evForm()">＋ Событие</button><button class="btn g" onclick="calMkForm()">＋ Отметка</button></div></div></div>`;return h}
 function mv(d){CAL.m+=d;if(CAL.m<0){CAL.m=11;CAL.y--}if(CAL.m>11){CAL.m=0;CAL.y++}VD=d>0?"r":"l";draw(1)}
-function evForm(id){const e=id?U.ev.find(x=>x.id===id):null,d=e?e.date:(CAL.sel||today());
- $("sp").innerHTML=`<h3>${e?"Изменить событие":"Новое событие"}</h3><input id="et" maxlength="80" onkeydown="if(event.key==='Enter')saveEv(${id||0})" placeholder="Название, например: контрольная по математике" value="${e?esc(e.title).replace(/"/g,"&quot;"):""}"><select id="ety">${Object.keys(EI).map(k=>`<option${e&&e.type===k?" selected":""}>${k}</option>`).join("")}</select><input type="date" id="ed" value="${d}"><input type="time" id="etm" value="${e?e.time||"":""}"><select id="es"><option value="">Без предмета</option>${U.subjects.map(x=>`<option${e&&e.subj===x.n?" selected":""}>${esc(x.n)}</option>`).join("")}</select><textarea id="en" maxlength="300" rows="2" placeholder="Комментарий (необязательно)">${e?esc(e.note||""):""}</textarea><label class="set" style="border:0"><span>🔔 Напомнить в день события</span><input type="checkbox" id="er"${!e||e.remind?" checked":""}></label><div class="row"><button class="btn g" onclick="closeS()">Отмена</button><button class="btn" onclick="saveEv(${id||0})">Сохранить</button></div>${e?`<button class="btn g" style="width:100%;margin-top:8px;color:#ff6b6b" onclick="delEv(${id})">Удалить событие</button>`:""}`;$("sheet").classList.add("on")}
-function saveEv(id){const t=$("et").value.trim();if(!t){$("et").focus();return}const e={id:id||Date.now(),title:t,type:$("ety").value,date:$("ed").value||today(),time:$("etm").value,subj:$("es").value,note:$("en").value.trim(),remind:$("er").checked};const i=U.ev.findIndex(x=>x.id===id);if(i>=0)U.ev[i]=e;else U.ev.push(e);CAL.sel=e.date;CAL.y=+e.date.slice(0,4);CAL.m=+e.date.slice(5,7)-1;sv();closeS();checkNotify()}
+const WD=["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"],WDS=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+let SDAY=(new Date().getDay()+6)%7;
+function vSchedule(){const day=U.schedule.filter(x=>+x.day===SDAY).sort((a,b)=>(a.start||"").localeCompare(b.start||""));const all=WD.map((w,i)=>{const a=U.schedule.filter(x=>+x.day===i).sort((a,b)=>(a.start||"").localeCompare(b.start||""));return `<div class="schedule-day"><h4>${WDS[i]}</h4>${a.length?a.map(x=>`<div class="schedule-mini">${esc(x.start||"—")} · ${esc(x.title)}</div>`).join(""):`<small>Нет уроков</small>`}</div>`}).join("");return `<div class="hd"><h2>Расписание</h2><button class="ib" onclick="lessonForm()">＋</button></div><div class="pad"><div class="card"><div class="schedule-source">${esLogo(42)}<div style="flex:1"><b>Импорт из e-school</b><br><small>Подключение электронного дневника</small></div><button class="btn g" style="padding:10px 13px" onclick="diarySchedule()">Подключить</button></div><div class="hint">Можно добавить уроки вручную уже сейчас. Автоматический импорт станет доступен после подключения официального доступа e-school.</div></div><div class="weeknav">${WDS.map((x,i)=>`<button class="${SDAY===i?"on":""}" onclick="SDAY=${i};draw()">${x}</button>`).join("")}</div><div class="sec">${WD[SDAY]}</div><div class="card">${day.length?day.map(x=>`<div class="lesson"><div class="lesson-time">${esc(x.start||"—")}<br><small>${esc(x.end||"")}</small></div><div><div class="lesson-title">${esc(x.title)}</div><div class="lesson-meta">${esc(x.subject||"Урок")}${x.room?" · Кабинет "+esc(x.room):""}${x.teacher?" · "+esc(x.teacher):""}</div></div><div class="lesson-actions"><button onclick="lessonForm(${x.id})" aria-label="Изменить">✎</button><button onclick="delLesson(${x.id})" aria-label="Удалить">×</button></div></div>`).join(""):`<div class="empty">На этот день уроков пока нет.</div>`}<button class="btn" style="width:100%;margin-top:12px" onclick="lessonForm()">＋ Добавить урок</button></div><div class="sec">Вся неделя</div><div class="schedule-days">${all}</div></div>`}
+function lessonForm(id){
+ const x=id?U.schedule.find(a=>a.id===id):null;
+ const existing=U.subjects.some(a=>a.n===x?.title);
+ const chosen=x?(existing?x.title:"__other__"):"";
+ $("sp").innerHTML=`<h3>${x?"Изменить урок":"Новый урок"}</h3>
+ <label class="mut">Урок</label>
+ <select id="lsChoice" onchange="toggleLessonOther()">
+ <option value="">Выбери предмет</option>${U.subjects.map(a=>`<option value="${esc(a.n).replace(/"/g,"&quot;")}"${chosen===a.n?" selected":""}>${esc(a.n)}</option>`).join("")}
+ <option value="__other__"${chosen==="__other__"?" selected":""}>Другое — ввести вручную</option></select>
+ <div id="lsOtherWrap" style="display:${chosen==="__other__"?"block":"none"}"><label class="mut">Название урока</label><input id="lsTitle" maxlength="70" placeholder="Например, Факультатив по физике" value="${x&&!existing?esc(x.title).replace(/"/g,"&quot;"):""}"></div>
+ <label class="mut">День недели</label><select id="lsDay">${WD.map((d,i)=>`<option value="${i}"${(x?+x.day:SDAY)===i?" selected":""}>${d}</option>`).join("")}</select>
+ <div class="row"><div><label class="mut">Начало</label><input type="time" id="lsStart" value="${x?x.start||"":"08:30"}"></div><div><label class="mut">Конец</label><input type="time" id="lsEnd" value="${x?x.end||"":"09:15"}"></div></div>
+ <div class="row"><div><label class="mut">Кабинет</label><input id="lsRoom" maxlength="20" placeholder="Например, 204" value="${x?esc(x.room||""):""}"></div><div><label class="mut">Учитель</label><input id="lsTeacher" maxlength="50" placeholder="Необязательно" value="${x?esc(x.teacher||""):""}"></div></div>
+ <div class="row"><button class="btn g" onclick="closeS()">Отмена</button><button class="btn" onclick="saveLesson(${id||0})">Сохранить</button></div>${x?`<button class="btn g" style="width:100%;margin-top:8px;color:#ff6b6b" onclick="delLesson(${id})">Удалить урок</button>`:""}`;
+ $("sheet").classList.add("on")
+}
+function toggleLessonOther(){const v=$("lsChoice").value;$("lsOtherWrap").style.display=v==="__other__"?"block":"none"}
+function saveLesson(id){
+ const choice=$("lsChoice").value,other=$("lsTitle")?.value.trim()||"",title=choice==="__other__"?other:choice;
+ if(!title){if(choice==="__other__")$("lsTitle").focus();else $("lsChoice").focus();return}
+ const subject=choice==="__other__"?"":choice;
+ const x={id:id||Date.now(),title,subject,day:+$("lsDay").value,start:$("lsStart").value,end:$("lsEnd").value,room:$("lsRoom").value.trim(),teacher:$("lsTeacher").value.trim()};
+ if(x.start&&x.end&&x.end<=x.start){toast("Время окончания должно быть позже начала");return}
+ const i=U.schedule.findIndex(a=>a.id===id);if(i>=0)U.schedule[i]=x;else U.schedule.push(x);SDAY=x.day;sv();closeS();draw()
+}
+function delLesson(id){U.schedule=U.schedule.filter(x=>x.id!==id);sv();closeS();draw()}
+function diarySchedule(){U.dw=1;sv();$('sp').innerHTML=`<h3>Подключение e-school</h3><p class="mut">Автоматический импорт расписания пока не подключён: для него нужен официальный API-доступ e-school. Мы сохранили запрос на уведомление. Пока можно заполнить расписание вручную.</p><button class="btn" style="width:100%" onclick="closeS();lessonForm()">Добавить урок вручную</button><button class="btn g" style="width:100%;margin-top:8px" onclick="closeS()">Закрыть</button>`;$('sheet').classList.add('on')}
+const EVP=["Контрольная","Самостоятельная","Проверочная","Экзамен","Зачёт","Домашнее задание","Лабораторная","Олимпиада","Напоминание"];
+function evForm(id){
+ const e=id?U.ev.find(x=>x.id===id):null,d=e?e.date:(CAL.sel||today());
+ const isPreset=!!e&&EVP.includes(e.title);
+ const chosen=e?(isPreset?e.title:"__other__"):"";
+ $("sp").innerHTML=`<h3>${e?"Изменить событие":"Новое событие"}</h3>
+ <label class="mut">Событие</label>
+ <select id="evChoice" onchange="toggleEventOther()"><option value="">Выбери событие</option>${EVP.map(k=>`<option value="${k}"${chosen===k?" selected":""}>${EI[k]} ${k}</option>`).join("")}<option value="__other__"${chosen==="__other__"?" selected":""}>📌 Другое — ввести вручную</option></select>
+ <div id="evOtherWrap" style="display:${chosen==="__other__"?"block":"none"}"><label class="mut">Название события</label><input id="et" maxlength="80" placeholder="Например: олимпиада по математике" value="${e&&!isPreset?esc(e.title).replace(/"/g,"&quot;"):""}"></div>
+ <div class="row"><div><label class="mut">Дата</label><input type="date" id="ed" value="${d}"></div><div><label class="mut">Время</label><input type="time" id="etm" value="${e?e.time||"":""}"></div></div>
+ <label class="mut">Предмет</label><select id="es"><option value="">Без предмета</option>${U.subjects.map(x=>`<option${e&&e.subj===x.n?" selected":""}>${esc(x.n)}</option>`).join("")}</select>
+ <textarea id="en" maxlength="300" rows="2" placeholder="Комментарий (необязательно)">${e?esc(e.note||""):""}</textarea><label class="set" style="border:0"><span>🔔 Напомнить в день события</span><input type="checkbox" id="er"${!e||e.remind?" checked":""}></label>
+ <div class="row"><button class="btn g" onclick="closeS()">Отмена</button><button class="btn" onclick="saveEv(${id||0})">Сохранить</button></div>${e?`<button class="btn g" style="width:100%;margin-top:8px;color:#ff6b6b" onclick="delEv(${id})">Удалить событие</button>`:""}`;
+ $("sheet").classList.add("on")
+}
+function toggleEventOther(){const v=$("evChoice").value;$("evOtherWrap").style.display=v==="__other__"?"block":"none";if(v==="__other__")setTimeout(()=>$("et")&&$("et").focus(),50)}
+function saveEv(id){
+ const choice=$("evChoice").value;if(!choice){$("evChoice").focus();return}
+ const other=choice==="__other__",t=other?($("et")?.value.trim()||""):choice;if(!t){$("et")?.focus();return}
+ const old=id?U.ev.find(x=>x.id===id):null,ty=other?(old&&old.type&&!EVP.includes(old.type)?old.type:"Другое"):choice;
+ const e={id:id||Date.now(),title:t,type:ty,date:$("ed").value||today(),time:$("etm").value,subj:$("es").value,note:$("en").value.trim(),remind:$("er").checked};
+ const i=U.ev.findIndex(x=>x.id===id);if(i>=0)U.ev[i]=e;else U.ev.push(e);CAL.sel=e.date;CAL.y=+e.date.slice(0,4);CAL.m=+e.date.slice(5,7)-1;sv();closeS();checkNotify()
+}
 function delEv(id){U.ev=U.ev.filter(e=>e.id!==id);sv();closeS()}
 let NS="";const cmpEv=(a,b)=>(a.date+(a.time||""))<(b.date+(b.time||""))?-1:1;
-function vEvents(){const t=today(),up=U.ev.filter(e=>e.date>=t).sort(cmpEv),past=U.ev.filter(e=>e.date<t).sort(cmpEv).reverse(),np=window.Notification?Notification.permission:"none";
- return `<div class="hd"><h2>События</h2><button class="ib" onclick="evForm()">＋</button></div><div class="pad"><div class="card"><h3 style="margin:0 0 4px">🔔 Напоминания</h3><small>Контрольные, домашние задания и свои события. Браузер напомнит в день события, пока приложение открыто.</small><div class="row"><button class="btn g" onclick="enNotif()">${np==="granted"?"Уведомления включены ✓":"Включить уведомления"}</button></div>${NS?`<div class="hint">${NS}</div>`:""}</div><div class="sec">Предстоящие</div>${up.length?`<div class="card" style="padding:6px 18px">${up.map(e=>evRow(e,1)).join("")}</div>`:`<div class="empty">Пока нет событий. Добавь контрольную или напоминание кнопкой ＋.</div>`}${past.length?`<div class="sec">Прошедшие</div><div class="card" style="padding:6px 18px">${past.slice(0,10).map(e=>evRow(e,1)).join("")}</div>`:""}</div>`}
+function vEvents(){const t=today(),up=sortEv(U.ev.filter(e=>e.date>=t)),past=sortEv(U.ev.filter(e=>e.date<t),1),np=window.Notification?Notification.permission:"none";
+ return `<div class="hd"><h2>События</h2><button class="ib" onclick="evForm()">＋</button></div><div class="pad"><div class="card"><h3 style="margin:0 0 4px">🔔 Напоминания</h3><small>Контрольные, домашние задания и свои события. Браузер напомнит в день события, пока приложение открыто.</small><div class="row"><button class="btn g" onclick="enNotif()">${np==="granted"?"Уведомления включены ✓":"Включить уведомления"}</button></div>${NS?`<div class="hint">${NS}</div>`:""}</div>${U.ev.length>1?sortBar("ev"):""}<div class="sec">Предстоящие</div>${up.length?`<div class="card" style="padding:6px 18px">${up.map(e=>evRow(e,1)).join("")}</div>`:`<div class="empty">Пока нет событий. Добавь контрольную или напоминание кнопкой ＋.</div>`}${past.length?`<div class="sec">Прошедшие</div><div class="card" style="padding:6px 18px">${past.slice(0,10).map(e=>evRow(e,1)).join("")}</div>`:""}</div>`}
 function enNotif(){if(!window.Notification){NS="Этот браузер не поддерживает уведомления.";draw();return}Notification.requestPermission().then(p=>{NS=p==="granted"?"Уведомления разрешены. Они работают, пока приложение открыто в браузере.":"Разрешение не получено. Напоминания будут видны внутри приложения.";draw()}).catch(()=>{NS="Не удалось запросить разрешение.";draw()})}
 function calMkForm(){if(CAL.sel>today()){$("sp").innerHTML=`<h3>${nice(CAL.sel)}</h3><p class="mut">На будущий день отметку поставить нельзя. Для будущего добавь событие.</p>`;$("sheet").classList.add("on");return}if(!U.subjects.length){$("sp").innerHTML=`<h3>Нет предметов</h3><p class="mut">Сначала добавь предмет на вкладке «Предметы».</p>`}else $("sp").innerHTML=`<h3>Отметка за ${nice(CAL.sel)}</h3><select id="cs">${U.subjects.map((s,i)=>`<option value="${i}">${esc(s.n)}</option>`).join("")}</select><div class="pills">${pillsH(0,"calMk")}</div>`;$("sheet").classList.add("on")}
 function calMk(v){U.subjects[+$("cs").value].m.push({v,d:pd(CAL.sel)});sv();closeS()}
